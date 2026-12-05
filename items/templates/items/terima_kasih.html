@@ -1,0 +1,19 @@
+{% extends 'items/base.html' %}
+{% load static %}
+
+{% block title %}Terima kasih - BarangSiapa?{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'items/css/form.css' %}">
+
+<div class="ff-page">
+  <!-- Versi sementara. Desain lengkap "Terimakasih Pahlawan Pacil" dikerjakan berikutnya. -->
+  <section class="ff-banner" style="padding: 3rem 1rem;">
+    <h1 class="ff-banner__title">TERIMAKASIH PAHLAWAN PACIL</h1>
+    <p class="ff-banner__sub">Laporanmu sudah masuk.</p>
+    <p style="margin-top: 16px;">
+      <a class="ff-btn-maroon" href="{% url 'lapor' %}">Lapor lagi</a>
+    </p>
+  </section>
+</div>
+{% endblock %}
