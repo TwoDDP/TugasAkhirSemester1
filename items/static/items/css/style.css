@@ -1,23 +1,21 @@
 /* ==========================================================
-   BarangSiapa? - style.css (frontend-2)
-   Semua warna dan ukuran utama ada di :root supaya mudah
-   diganti. Sepakati dengan frontend-1 sebelum dipakai bersama.
+   Warna disimpan di root
    ========================================================== */
 
 :root {
   /* Warna dari Figma */
-  --maroon: #8c2b22;
-  --navy: #1e2a78;
-  --blue: #5b7fe8;
-  --blue-soft: #9db4f5;
+  --maroon: #9A1D1B;
+  --navy: #142761;
+  --blue: #2284f2;
+  --blue-soft: #79b8ff;
   --lavender: #e6ebff;
-  --pink: #e8a0a0;
-  --yellow: #f5e27a;
+  --pink: #d9696c;
+  --yellow: #f8e898;
   --white: #ffffff;
   --gray: #e5e5e5;
   --text: #1a1a1a;
   --text-muted: #666666;
-  --error: #c62828;
+  --error: #f11b1b;
 
   /* Ukuran */
   --radius-pill: 999px;
