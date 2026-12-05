@@ -1,0 +1,92 @@
+{% extends 'items/base.html' %}
+{% load static %}
+
+{% block title %}{{ item.nama_barang }} - BarangSiapa?{% endblock %}
+
+{% block content %}
+{# base.html belum punya block untuk CSS tambahan, jadi dimuat di sini. #}
+<link rel="stylesheet" href="{% static 'items/css/detail.css' %}">
+
+<div class="dt-page">
+
+  <div class="dt-bar">
+    <span><a href="/">Beranda</a> / Detail Barang</span>
+    <span class="dt-bar__pill">Lost &amp; Found Civitas Fasilkom</span>
+  </div>
+
+  <div class="dt-layout">
+
+    <!-- Foto barang -->
+    <div class="dt-photo">
+      {% if item.foto %}
+        <img src="{{ item.foto.url }}" alt="Foto {{ item.nama_barang }}">
+      {% else %}
+        <div class="dt-photo__empty"><i class="bi bi-image"></i>Belum ada foto</div>
+      {% endif %}
+    </div>
+
+    <!-- Info barang -->
+    <section class="dt-info">
+      <div class="dt-badges">
+        {% if item.is_returned %}
+          <span class="dt-badge dt-badge--done">Sudah dikembalikan</span>
+        {% elif item.tipe == 'dicari' %}
+          <span class="dt-badge dt-badge--lost">Dicari</span>
+        {% else %}
+          <span class="dt-badge dt-badge--found">Ditemukan</span>
+        {% endif %}
+        <span class="dt-badge dt-badge--cat">{{ item.kategori }}</span>
+      </div>
+
+      <h1 class="dt-title">{{ item.nama_barang }}</h1>
+
+      <ul class="dt-meta">
+        <li><i class="bi bi-geo-alt"></i>{{ item.lokasi }}</li>
+        <li><i class="bi bi-calendar-event"></i>{{ item.tanggal|date:"j F Y" }}</li>
+        <li><i class="bi bi-person"></i>Dilaporkan oleh {{ item.pelapor }}</li>
+      </ul>
+
+      <hr class="dt-divider">
+
+      <p class="dt-desc">{{ item.deskripsi|default:"Tidak ada deskripsi." }}</p>
+
+      <div class="dt-actions">
+        {% if item.is_returned %}
+          <p class="dt-note">Barang ini sudah dikembalikan ke pemiliknya.</p>
+        {% else %}
+
+          {% comment %}
+          TODO setelah login SSO jadi: tampilkan tombol kontak hanya untuk pengguna login.
+          Bungkus tombol di bawah dengan:
+            {% if user.is_authenticated %} ...tombol... {% else %} <a class="dt-btn dt-btn--outline" href="/login/">Login untuk melihat kontak</a> {% endif %}
+          {% endcomment %}
+
+          {% if item.kanal == 'whatsapp' %}
+            <a class="dt-btn dt-btn--maroon" href="https://wa.me/62{{ item.kontak|cut:' '|cut:'-' }}" target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp"></i> Hubungi lewat WhatsApp
+            </a>
+          {% elif item.kanal == 'line' %}
+            <a class="dt-btn dt-btn--maroon" href="https://line.me/ti/p/~{{ item.kontak }}" target="_blank" rel="noopener">
+              <i class="bi bi-chat-dots"></i> Hubungi lewat Line
+            </a>
+          {% elif item.kanal == 'instagram' %}
+            <a class="dt-btn dt-btn--maroon" href="https://instagram.com/{{ item.kontak }}" target="_blank" rel="noopener">
+              <i class="bi bi-instagram"></i> Hubungi lewat Instagram
+            </a>
+          {% endif %}
+
+          {% comment %}
+          TODO setelah BE membuat endpoint "tandai dikembalikan" (hanya untuk pelapor):
+          <form method="post" action="{% url 'tandai_kembali' item.pk %}">{% csrf_token %}
+            <button class="dt-btn dt-btn--outline" type="submit">Tandai sudah dikembalikan</button>
+          </form>
+          {% endcomment %}
+
+          <p class="dt-hint"><i class="bi bi-lock"></i> Kontak hanya untuk civitas yang sudah login</p>
+        {% endif %}
+      </div>
+    </section>
+
+  </div>
+</div>
+{% endblock %}
