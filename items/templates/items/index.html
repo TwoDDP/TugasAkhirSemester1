@@ -1,0 +1,106 @@
+{% extends 'items/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- 1. Hero Banner -->
+<section class="hero-banner text-center text-white mx-auto" style="max-width: 1050px;">
+    <div class="hero-badge mb-3">Lost &amp; Found Civitas Fasilkom</div>
+    <h1 class="fw-bold display-6 mb-2">Kamu kehilangan barang di Fasilkom? Yuk<br class="d-none d-md-inline"> cek di sini!</h1>
+    <p class="mb-4 text-dark fw-medium small">Temukan barangmu yang tertinggal atau bantu kembalikan temuanmu ke pemiliknya.</p>
+
+    <!-- Search Bar -->
+    <form method="GET" action="" class="search-pill-wrapper d-flex align-items-center">
+        <input type="text" name="q" value="{{ request.GET.q }}" class="form-control search-pill-input" placeholder="Cari nama barang...">
+        <button type="submit" class="btn btn-search-maroon ms-2">Cari</button>
+    </form>
+</section>
+
+<!-- 2. Filter Kategori -->
+<section class="d-flex flex-wrap justify-content-center gap-3 my-4 pt-2">
+    <a href="?" class="pill-cat cat-semua {% if not request.GET.kategori %}active-ring{% endif %}">Semua</a>
+    <a href="?kategori=Kartu & Dokumen" class="pill-cat cat-kartu {% if request.GET.kategori == 'Kartu & Dokumen' %}active-ring{% endif %}">Kartu &amp; Dokumen</a>
+    <a href="?kategori=Aksesoris" class="pill-cat cat-aksesoris {% if request.GET.kategori == 'Aksesoris' %}active-ring{% endif %}">Aksesoris</a>
+    <a href="?kategori=Alat Tulis & Buku" class="pill-cat cat-alat-tulis {% if request.GET.kategori == 'Alat Tulis & Buku' %}active-ring{% endif %}">Alat Tulis &amp; Buku</a>
+    <a href="?kategori=Lainnya" class="pill-cat cat-lainnya {% if request.GET.kategori == 'Lainnya' %}active-ring{% endif %}">Lainnya</a>
+</section>
+
+<!-- 3. Grid Katalog Barang (3 Kolom) -->
+<section class="mx-auto my-4" style="max-width: 960px;">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for item in items %}
+        <div class="col">
+            <a href="#" class="text-decoration-none text-dark">
+                <div class="card item-card position-relative">
+                    <!-- Badge Status -->
+                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 {% if item.is_returned %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">
+                        {% if item.is_returned %}Sudah Kembali{% else %}Dicari{% endif %}
+                    </span>
+
+                    <!-- Foto Barang -->
+                    {% if item.foto %}
+                        <img src="{{ item.foto.url }}" class="item-card-img" alt="{{ item.nama_barang }}">
+                    {% else %}
+                        <div class="item-card-img d-flex align-items-center justify-content-center text-muted">
+                            <i class="bi bi-image fs-1"></i>
+                        </div>
+                    {% endif %}
+
+                    <!-- Info Singkat Barang -->
+                    <div class="card-body p-3">
+                        <h6 class="fw-bold mb-1">{{ item.nama_barang }}</h6>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>{{ item.lokasi }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge rounded-pill bg-light text-dark border">{{ item.kategori }}</span>
+                            <span class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <!-- Tampilan Placeholder 3 Kotak Kosong (seperti di mockup Figma saat belum ada data) -->
+        <div class="col">
+            <div class="card item-card d-flex align-items-center justify-content-center" style="height: 240px;">
+                <i class="bi bi-image text-secondary opacity-25" style="font-size: 4rem;"></i>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card item-card d-flex align-items-center justify-content-center" style="height: 240px;">
+                <i class="bi bi-image text-secondary opacity-25" style="font-size: 4rem;"></i>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card item-card d-flex align-items-center justify-content-center" style="height: 240px;">
+                <i class="bi bi-image text-secondary opacity-25" style="font-size: 4rem;"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- 4. Panduan Cara Kerja (3 Kotak Bawah) -->
+<section id="cara-kerja" class="mx-auto mt-5 pt-2" style="max-width: 1050px;">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+            <div class="step-card step-maroon">
+                <h6 class="fw-bold mb-2">1. Temukan Barang</h6>
+                <p class="small mb-0 opacity-90">Cek temukan barang yang ingin dicari</p>
+            </div>
+        </div>
+        <div class="col">
+            <div class="step-card step-blue">
+                <h6 class="fw-bold mb-2">2. Unggah Foto &amp; Info</h6>
+                <p class="small mb-0 opacity-90">Unggah foto dan info yang ingin dibagikan.</p>
+            </div>
+        </div>
+        <div class="col">
+            <div class="step-card step-maroon">
+                <h6 class="fw-bold mb-2">3. Kembalikan</h6>
+                <p class="small mb-0 opacity-90">Kembalikan barang pada pemiliknya.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
