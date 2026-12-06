@@ -1,0 +1,33 @@
+{% extends 'items/base.html' %}
+{% load static %}
+
+{% block title %}Masuk ke BarangSiapa? - Lost & Found Fasilkom{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'items/css/login.css' %}">
+<div class="login-page-wrapper">
+    <div class="login-card-box">
+        <!-- Lingkaran Maskot Pacil -->
+        <div class="mascot-circle">
+            <!-- Ganti src di bawah dengan file SVG/PNG maskot dari Figma jika sudah di-export -->
+            <img src="{% static 'items/img/pacil-mascot.png' %}" alt="Maskot Pacil" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span style="display:none; font-size: 3rem;">🐼</span>
+        </div>
+
+        <h1 class="fw-bold h2 mb-2">Masuk ke BarangSiapa?</h1>
+        <p class="fw-semibold mb-4 opacity-90">Gunakan Akun SSO UI kamu</p>
+
+        <div class="d-flex flex-column align-items-center gap-3 mt-2">
+            <!-- Tombol SSO UI (Akan diarahkan ke URL login CAS Back-End) -->
+            <a href="{% url 'login' %}" class="btn-sso-maroon">
+                Login Dengan Akun SSO
+            </a>
+
+            <!-- Tombol Guest langsung ke Homepage -->
+            <a href="/" class="btn-guest-slate">
+                Lihat Barang Tanpa Login
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

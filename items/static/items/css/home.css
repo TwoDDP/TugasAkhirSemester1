@@ -154,7 +154,7 @@ body {
 /* Kartu Barang */
 .item-card {
     background-color: #FFFFFF;
-    border: none;
+    border: 1px solid #E2E8F0;
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
@@ -168,10 +168,11 @@ body {
 }
 
 .item-card-img {
-    height: 220px;
+    height: 160px;
     width: 100%;
     object-fit: cover;
     background-color: #F8FAFC;
+    border-bottom: 1px solid #F1F5F9;
 }
 
 /* Kotak Panduan Cara Kerja (Bawah) */
