@@ -138,6 +138,7 @@
         <p class="ff-error" id="foto-error" hidden>Maksimal 2 MB JPG/PNG, coba pilih foto lain</p>
         {% for e in form.foto.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
         <div class="ff-upload__box ff-upload__preview" id="preview">Preview Foto</div>
+        <button class="ff-remove" type="button" id="foto-hapus" hidden><i class="bi bi-trash" aria-hidden="true"></i> Hapus foto</button>
       </aside>
 
     </div>
@@ -151,20 +152,30 @@
     const foto = document.getElementById("foto");
     const preview = document.getElementById("preview");
     const fotoError = document.getElementById("foto-error");
+    const hapusFoto = document.getElementById("foto-hapus");
+    function resetFoto() {
+      foto.value = "";
+      preview.textContent = "Preview Foto";
+      hapusFoto.hidden = true;
+    }
     foto.addEventListener("change", () => {
       const file = foto.files[0];
       fotoError.hidden = true;
-      if (!file) { preview.textContent = "Preview Foto"; return; }
+      if (!file) { resetFoto(); return; }
       if (file.size > MAKS_FOTO || !["image/jpeg", "image/png"].includes(file.type)) {
         fotoError.hidden = false;
-        foto.value = "";
-        preview.textContent = "Preview Foto";
+        resetFoto();
         return;
       }
       const img = document.createElement("img");
       img.alt = "Preview foto barang";
       img.src = URL.createObjectURL(file);
       preview.replaceChildren(img);
+      hapusFoto.hidden = false;
+    });
+    hapusFoto.addEventListener("click", () => {
+      fotoError.hidden = true;
+      resetFoto();
     });
 
     // Label dan contoh isian kontak mengikuti kanal yang dipilih

@@ -1,5 +1,9 @@
 /* ==========================================================
    form.css - khusus halaman Form Laporan (frontend-2)
+
+   Semua class berawalan "ff-" supaya tidak bentrok dengan
+   Bootstrap dan homepage frontend-1. Font, warna latar, dan
+   navbar sudah diatur oleh base.html, jadi tidak ditulis ulang.
    ========================================================== */
 
 :root {
@@ -100,7 +104,7 @@ textarea.ff-input { border-radius: 16px; min-height: 90px; resize: vertical; }
 .ff-chip input:checked + span { background: var(--ff-navy); border-color: var(--ff-navy); color: #fff; }
 .ff-chip input:focus-visible + span { outline: 3px solid var(--ff-blue); outline-offset: 2px; }
 
-/* Tipe laporan: yang tidak dipilih berwarna biru*/
+/* Tipe laporan: yang tidak dipilih berwarna biru (sesuai Figma) */
 .ff-chips--tipe .ff-chip span { background: var(--ff-blue); border-color: var(--ff-blue); color: #fff; }
 .ff-chips--tipe .ff-chip input:checked + span { background: var(--ff-navy); border-color: var(--ff-navy); }
 
@@ -174,7 +178,7 @@ textarea.ff-input { border-radius: 16px; min-height: 90px; resize: vertical; }
   .ff-row, .ff-row--2 { grid-template-columns: 1fr; }
 }
 
-/* ---------- Latar biru muda dan garis kotak ---------- */
+/* ---------- Latar biru muda dan garis kotak (sesuai Figma) ---------- */
 body:has(.ff-page) { background-color: #e3ebfa; }
 
 .ff-banner,
@@ -226,3 +230,28 @@ body:has(.ff-page) { background-color: #e3ebfa; }
   font-weight: 700;
   text-decoration: none;
 }
+
+/* ---------- Layar sangat sempit ---------- */
+@media (max-width: 400px) {
+  .ff-thanks { padding: 2rem 1rem; border-radius: 22px; }
+  .ff-thanks__title { font-size: 1.15rem; }
+  .ff-card { padding: 14px; }
+}
+
+/* ---------- Tombol hapus foto ---------- */
+.ff-remove {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: var(--ff-error);
+  border: 1px solid var(--ff-ink);
+  border-radius: var(--ff-pill);
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ff-remove[hidden] { display: none; }
+.ff-remove:hover { background: #fdecea; }
+.ff-remove:focus-visible { outline: 3px solid var(--ff-blue); outline-offset: 2px; }

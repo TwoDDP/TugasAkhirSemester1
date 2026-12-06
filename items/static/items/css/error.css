@@ -69,3 +69,10 @@ body:has(.er-page) { background-color: #e3ebfa; }
 .er-btn--maroon { background: var(--er-maroon); color: #fff; }
 .er-btn--white { background: #fff; color: var(--er-ink); }
 .er-btn:focus-visible { outline: 3px solid #1d78e8; outline-offset: 2px; }
+
+/* ---------- Layar sangat sempit ---------- */
+@media (max-width: 400px) {
+  .er-card { padding: 2rem 1rem; border-radius: 22px; }
+  .er-title { font-size: 1.15rem; }
+  .er-code { font-size: 2.5rem; }
+}
