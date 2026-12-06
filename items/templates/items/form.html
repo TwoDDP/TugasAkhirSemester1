@@ -80,6 +80,7 @@
           <label class="ff-label" for="deskripsi">Deskripsi</label>
           <textarea class="ff-input {% if form.deskripsi.errors %}ff-input--error{% endif %}" id="deskripsi" name="deskripsi"
                     maxlength="100" placeholder="Ciri-ciri barang (10 sampai 100 karakter)">{{ form.deskripsi.value|default:'' }}</textarea>
+          <p class="ff-counter" id="deskripsi-counter" aria-live="polite">0/100, minimal 10 karakter</p>
           {% for e in form.deskripsi.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
         </div>
 
@@ -128,6 +129,7 @@
       <!-- Kolom kanan: foto (tingginya mengikuti kolom kiri) -->
       <aside class="ff-upload">
         <label class="ff-upload__box" for="foto">
+          <i class="bi bi-upload ff-upload__icon" aria-hidden="true"></i>
           <strong>Unggah Foto (Opsional)</strong>
           <span class="ff-upload__hint">JPG atau PNG, maks. 2 MB</span>
         </label>
@@ -177,6 +179,18 @@
     }
     document.querySelectorAll('input[name="kanal"]').forEach((radio) => radio.addEventListener("change", updateKontak));
     updateKontak();
+
+    // Penghitung karakter Deskripsi (10 sampai 100)
+    const deskripsi = document.getElementById("deskripsi");
+    const counter = document.getElementById("deskripsi-counter");
+    function updateCounter() {
+      const jumlah = deskripsi.value.trim().length;
+      counter.textContent = jumlah + "/100" + (jumlah < 10 ? ", minimal 10 karakter" : "");
+      counter.classList.toggle("ff-counter--warn", jumlah > 0 && jumlah < 10);
+      counter.classList.toggle("ff-counter--ok", jumlah >= 10);
+    }
+    deskripsi.addEventListener("input", updateCounter);
+    updateCounter();
   })();
 </script>
 {% endblock %}

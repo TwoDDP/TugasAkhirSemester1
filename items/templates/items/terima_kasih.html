@@ -7,13 +7,17 @@
 <link rel="stylesheet" href="{% static 'items/css/form.css' %}">
 
 <div class="ff-page">
-  <!-- Versi sementara. Desain lengkap "Terimakasih Pahlawan Pacil" dikerjakan berikutnya. -->
-  <section class="ff-banner" style="padding: 3rem 1rem;">
-    <h1 class="ff-banner__title">TERIMAKASIH PAHLAWAN PACIL</h1>
-    <p class="ff-banner__sub">Laporanmu sudah masuk.</p>
-    <p style="margin-top: 16px;">
+  <section class="ff-thanks">
+    <div class="ff-panda">
+      <img src="{% static 'items/img/panda.svg' %}" alt="Maskot panda Pacil">
+    </div>
+    <h1 class="ff-thanks__title">TERIMAKASIH PAHLAWAN PACIL!</h1>
+    <p class="ff-thanks__text">Laporanmu sudah masuk. Berkat kamu, pemilik punya harapan barangnya kembali.</p>
+    <div class="ff-thanks__actions">
+      {# TODO: tambahkan tombol "Lihat laporanku" ke halaman profil setelah halaman itu ada #}
       <a class="ff-btn-maroon" href="{% url 'lapor' %}">Lapor lagi</a>
-    </p>
+      <a class="ff-btn-white" href="/">Kembali ke Beranda</a>
+    </div>
   </section>
 </div>
 {% endblock %}

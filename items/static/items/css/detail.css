@@ -116,3 +116,12 @@
   .dt-layout { grid-template-columns: 1fr; }
   .dt-photo { min-height: 220px; }
 }
+
+/* ---------- Latar biru muda dan garis kotak (sesuai Figma) ---------- */
+body:has(.dt-page) { background-color: #e3ebfa; }
+
+.dt-bar,
+.dt-photo,
+.dt-info {
+  border: 1px solid var(--dt-ink);
+}
