@@ -1,9 +1,5 @@
 /* ==========================================================
    detail.css - khusus halaman Detail Barang (frontend-2)
-
-   Semua class berawalan "dt-" supaya tidak bentrok dengan
-   Bootstrap, home.css (FE-1), dan form.css. Font, latar, dan
-   navbar sudah diatur oleh base.html.
    ========================================================== */
 
 :root {
@@ -117,7 +113,7 @@
   .dt-photo { min-height: 220px; }
 }
 
-/* ---------- Latar biru muda dan garis kotak (sesuai Figma) ---------- */
+/* ---------- Latar biru muda dan garis kotak ---------- */
 body:has(.dt-page) { background-color: #e3ebfa; }
 
 .dt-bar,

@@ -1,0 +1,71 @@
+/* ==========================================================
+   error.css - halaman error 404 dan 500 (frontend-2)
+   ========================================================== */
+
+:root {
+  --er-ink: #0f172a;
+  --er-maroon: #991b1b;
+  --er-navy: #172554;
+  --er-sun: #f4eaa8;
+  --er-pill: 999px;
+}
+
+/* 404 memakai base.html */
+body:has(.er-page) { background-color: #e3ebfa; }
+
+.er-body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: #e3ebfa;
+  color: #1e293b;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.er-page { width: 100%; max-width: 1000px; margin: 0 auto; }
+
+.er-card {
+  background: var(--er-navy);
+  color: #fff;
+  border: 1px solid var(--er-ink);
+  border-radius: 28px;
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.er-panda {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--er-sun);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+.er-panda img { width: 78px; height: 78px; }
+
+.er-code { margin: 0; font-size: 3rem; font-weight: 800; line-height: 1; color: #fde047; }
+.er-title { margin: 8px 0 6px; font-size: 1.4rem; font-weight: 800; }
+.er-text { margin: 0 0 20px; font-size: 14px; opacity: 0.9; }
+
+.er-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.er-btn {
+  display: inline-block;
+  border: 0;
+  border-radius: var(--er-pill);
+  padding: 8px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.er-btn--maroon { background: var(--er-maroon); color: #fff; }
+.er-btn--white { background: #fff; color: var(--er-ink); }
+.er-btn:focus-visible { outline: 3px solid #1d78e8; outline-offset: 2px; }

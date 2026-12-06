@@ -71,7 +71,8 @@
           <div>
             <label class="ff-label" for="tanggal">Tanggal</label>
             <input class="ff-input {% if form.tanggal.errors %}ff-input--error{% endif %}" type="date" id="tanggal" name="tanggal"
-                   value="{{ form.tanggal.value|default:'' }}">
+                   max="{% now 'Y-m-d' %}" value="{{ form.tanggal.value|default:'' }}">
+            <p class="ff-error" id="tanggal-error" hidden>Tanggal tidak boleh di masa depan</p>
             {% for e in form.tanggal.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
           </div>
         </div>
@@ -191,6 +192,25 @@
     }
     deskripsi.addEventListener("input", updateCounter);
     updateCounter();
+
+    // Tanggal tidak boleh di masa depan (memakai tanggal di perangkat pengguna)
+    const tanggal = document.getElementById("tanggal");
+    const tanggalError = document.getElementById("tanggal-error");
+    function hariIni() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    tanggal.max = hariIni();
+    function cekTanggal() {
+      const masaDepan = tanggal.value !== "" && tanggal.value > hariIni();
+      tanggalError.hidden = !masaDepan;
+      tanggal.classList.toggle("ff-input--error", masaDepan);
+      return !masaDepan;
+    }
+    tanggal.addEventListener("change", cekTanggal);
+    tanggal.closest("form").addEventListener("submit", (e) => {
+      if (!cekTanggal()) { e.preventDefault(); tanggal.focus(); }
+    });
   })();
 </script>
 {% endblock %}
