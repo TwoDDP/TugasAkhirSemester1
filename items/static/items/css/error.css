@@ -10,7 +10,7 @@
   --er-pill: 999px;
 }
 
-/* 404 memakai base.html */
+/* 404 */
 body:has(.er-page) { background-color: #e3ebfa; }
 
 .er-body {
@@ -70,9 +70,19 @@ body:has(.er-page) { background-color: #e3ebfa; }
 .er-btn--white { background: #fff; color: var(--er-ink); }
 .er-btn:focus-visible { outline: 3px solid #1d78e8; outline-offset: 2px; }
 
-/* ---------- Layar sangat sempit ---------- */
+/* ---------- Layar terkecil ---------- */
 @media (max-width: 400px) {
   .er-card { padding: 2rem 1rem; border-radius: 22px; }
   .er-title { font-size: 1.15rem; }
   .er-code { font-size: 2.5rem; }
 }
+
+/* ---------- Redesign---------- */
+.er-card,
+.er-panda,
+.er-btn { border: 1.5px solid #0f172a; box-shadow: 3px 4px 0 #0f172a; }
+
+.er-card { border-radius: 28px; }
+.er-btn { border-radius: 999px; font-weight: 700; cursor: pointer; }
+.er-btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 #0f172a; }
+.er-panda img { width: 76px; height: auto; }

@@ -141,7 +141,7 @@ textarea.ff-input { border-radius: 16px; min-height: 90px; resize: vertical; }
 .ff-btn-pink:focus-visible,
 .ff-btn-maroon:focus-visible { outline: 3px solid var(--ff-blue); outline-offset: 2px; }
 
-/* ---------- Panel unggah foto ---------- */
+/* ---------- Panel upload foto ---------- */
 .ff-upload {
   background: var(--ff-blue-soft);
   border-radius: 20px;
@@ -184,7 +184,7 @@ body:has(.ff-page) { background-color: #e3ebfa; }
   border: 1px solid var(--ff-ink);
 }
 
-/* ---------- Ikon unggah foto ---------- */
+/* ---------- Ikon upload foto ---------- */
 .ff-upload__icon { font-size: 2rem; color: var(--ff-ink); }
 
 /* ---------- Penghitung karakter Deskripsi ---------- */
@@ -351,3 +351,15 @@ body:has(.ff-page) { background-color: #e6ebf8; }
   .ff-row.ff-row--2 { grid-template-columns: minmax(0, 1fr); }
 }
 .ff-hint.ff-field { margin-bottom: 14px; }
+
+/* ---------- Redesign ---------- */
+.ff-thanks,
+.ff-panda,
+.ff-thanks__actions a { border: 1.5px solid #0f172a; }
+
+.ff-thanks,
+.ff-panda,
+.ff-thanks__actions a { box-shadow: 3px 4px 0 #0f172a; }
+
+.ff-thanks__actions a:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 #0f172a; }
+.ff-panda img { width: 76px; height: auto; }
