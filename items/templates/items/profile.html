@@ -1,0 +1,224 @@
+{% extends 'items/base.html' %}
+{% load static %}
+
+{% block title %}My Profile - BarangSiapa?{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'items/css/profile.css' %}">
+
+<div class="container my-4" style="max-width: 960px;">
+    <!-- Banner Biru Atas -->
+    <div class="profile-banner mb-4">
+        My Profile
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <!-- KOLOM KIRI: Identitas SSO UI -->
+        <div class="col-12 col-lg-5">
+            <div class="profile-card text-center">
+                <!-- Avatar Inisial -->
+                <div class="profile-avatar-lg">
+                    {% if user.is_authenticated %}
+                        {{ user.username|slice:":2"|upper }}
+                    {% else %}
+                        TP
+                    {% endif %}
+                </div>
+
+                <!-- Nama Lengkap -->
+                <h3 class="fw-bold mb-2">
+                    {% if user.is_authenticated %}
+                        {{ user.get_full_name|default:user.username }}
+                    {% else %}
+                        Timothy Pacil
+                    {% endif %}
+                </h3>
+
+                <!-- Badge Status Mahasiswa -->
+                <div class="mb-4">
+                    <span class="role-badge">{{ profile.role|default:"Mahasiswa" }}</span>
+                </div>
+
+                <!-- Detail Data SSO -->
+                <div class="text-start">
+                    <div class="info-row">
+                        <span class="info-label">NPM</span>
+                        <span class="info-value">{{ profile.npm|default:"2506123456" }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Fakultas</span>
+                        <span class="info-value">{{ profile.fakultas|default:"Ilmu Komputer" }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">
+                            {% if user.is_authenticated and user.email %}
+                                {{ user.email }}
+                            {% else %}
+                                timothy@ui.ac.id
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Catatan SSO -->
+                <p class="text-maroon-note mt-3 mb-4 d-flex align-items-center justify-content-center gap-1">
+                    <i class="bi bi-lock"></i>
+                    <span>Data dari SSO UI, tidak bisa diubah di sini</span>
+                </p>
+
+                <!-- Tombol Keluar -->
+                <a href="{% url 'logout' %}" class="btn-logout-blue">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- KOLOM KANAN: Laporan Saya & Kontak Tersimpan -->
+        <div class="col-12 col-lg-7 d-flex flex-column gap-4">
+            <!-- Kartu Atas: Laporan Saya -->
+            <div class="profile-card">
+                <h6 class="fw-bold mb-3">Laporan saya</h6>
+
+                <!-- Tab Switcher (Aktif / Selesai) -->
+                <div class="d-flex gap-2 mb-3" role="tablist">
+                    <button class="tab-pill-btn active" id="tab-aktif-btn" data-bs-toggle="tab" data-bs-target="#pane-aktif" type="button" role="tab">
+                        Aktif ({{ active_items|length|default:"2" }})
+                    </button>
+                    <button class="tab-pill-btn" id="tab-selesai-btn" data-bs-toggle="tab" data-bs-target="#pane-selesai" type="button" role="tab">
+                        Selesai ({{ completed_items|length|default:"1" }})
+                    </button>
+                </div>
+
+                <!-- Isi Tab -->
+                <div class="tab-content">
+                    <!-- TAB AKTIF -->
+                    <div class="tab-pane fade show active" id="pane-aktif" role="tabpanel">
+                        <div class="d-flex flex-column gap-3">
+                            {% for item in active_items %}
+                            <div class="report-mini-card">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="report-icon-box">
+                                        <i class="bi bi-box-seam"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">{{ item.nama_barang }}</div>
+                                        <div class="text-muted" style="font-size: 0.78rem;">{{ item.lokasi }} · {{ item.created_at|date:"d M" }}</div>
+                                        <a href="#" class="link-mark-returned">Tandai sudah dikembalikan</a>
+                                    </div>
+                                </div>
+                                {% if item.status == 'Ditemukan' %}
+                                    <span class="badge-status-found">Ditemukan</span>
+                                {% else %}
+                                    <span class="badge-status-lost">Dicari</span>
+                                {% endif %}
+                            </div>
+                            {% empty %}
+                            <!-- Dummy Item Aktif 1 -->
+                            <div class="report-mini-card">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="report-icon-box">
+                                        <i class="bi bi-person-vcard"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">KTM atas nama Timothy</div>
+                                        <div class="text-muted" style="font-size: 0.78rem;">Di pos satpam · 25 Nov</div>
+                                        <a href="#" class="link-mark-returned">Tandai sudah dikembalikan</a>
+                                    </div>
+                                </div>
+                                <span class="badge-status-found">Ditemukan</span>
+                            </div>
+
+                            <!-- Dummy Item Aktif 2 -->
+                            <div class="report-mini-card">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="report-icon-box">
+                                        <i class="bi bi-cup-straw"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">Tumbler maroon</div>
+                                        <div class="text-muted" style="font-size: 0.78rem;">Belum ketemu · 24 Nov</div>
+                                        <a href="#" class="link-mark-returned">Tandai sudah dikembalikan</a>
+                                    </div>
+                                </div>
+                                <span class="badge-status-lost">Dicari</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- TAB SELESAI -->
+                    <div class="tab-pane fade" id="pane-selesai" role="tabpanel">
+                        <div class="d-flex flex-column gap-3">
+                            {% for item in completed_items %}
+                            <div class="report-mini-card">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="report-icon-box">
+                                        <i class="bi bi-check2-circle"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">{{ item.nama_barang }}</div>
+                                        <div class="text-muted" style="font-size: 0.78rem;">{{ item.lokasi }} · {{ item.created_at|date:"d M" }}</div>
+                                        <span class="text-success fw-semibold" style="font-size: 0.78rem;">Sudah dikembalikan</span>
+                                    </div>
+                                </div>
+                                <span class="badge-status-found">Selesai</span>
+                            </div>
+                            {% empty %}
+                            <!-- Dummy Item Selesai -->
+                            <div class="report-mini-card">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="report-icon-box">
+                                        <i class="bi bi-usb-drive"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">Flashdisk hitam 32GB</div>
+                                        <div class="text-muted" style="font-size: 0.78rem;">Kantin Fasilkom · 20 Nov</div>
+                                        <span class="text-success fw-semibold" style="font-size: 0.78rem;">Sudah dikembalikan</span>
+                                    </div>
+                                </div>
+                                <span class="badge-status-found">Selesai</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Bawah: Kontak Tersimpan -->
+            <div class="profile-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold mb-0">Kontak tersimpan</h6>
+                    <a href="#" class="text-maroon-note fw-bold text-decoration-none" style="font-size: 0.9rem;">Ubah</a>
+                </div>
+
+                <div>
+                    <div class="info-row">
+                        <span class="info-label d-flex align-items-center gap-2">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </span>
+                        <span class="info-value">{{ profile.whatsapp|default:"+62 812 3456 7890" }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label d-flex align-items-center gap-2">
+                            <i class="bi bi-chat-dots"></i> Line
+                        </span>
+                        <span class="info-value">{{ profile.line|default:"timothy_pacil" }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label d-flex align-items-center gap-2">
+                            <i class="bi bi-instagram"></i> Instagram
+                        </span>
+                        <span class="info-value">{{ profile.instagram|default:"@timothy.pacil" }}</span>
+                    </div>
+                </div>
+
+                <p class="text-maroon-note mt-2 mb-0" style="font-size: 0.75rem;">
+                    Terisi otomatis saat kamu membuat laporan baru
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

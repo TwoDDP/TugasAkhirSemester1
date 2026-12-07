@@ -1,0 +1,174 @@
+/* Banner Header My Profile */
+.profile-banner {
+    background: linear-gradient(90deg, #1D75E8 0%, #1565D8 100%);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(29, 117, 232, 0.2);
+}
+
+/* Kartu Putih Utama (Kiri & Kanan) */
+.profile-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid #0F172A;
+    border-radius: 20px;
+    padding: 2rem 1.75rem;
+}
+
+/* Avatar Kotak Rounded Kuning */
+.profile-avatar-lg {
+    width: 96px;
+    height: 96px;
+    background-color: #EBE07A;
+    color: #5C5214;
+    border-radius: 22px;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+}
+
+/* Badge Role (Mahasiswa) */
+.role-badge {
+    background-color: #E8EEFF;
+    color: #1E293B;
+    border: 1px solid #94A3B8;
+    border-radius: 10px;
+    padding: 0.3rem 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Baris Info SSO & Kontak */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 0;
+    border-top: 1.5px solid #0F172A;
+    font-size: 0.95rem;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.info-value {
+    font-weight: 600;
+    color: #0F172A;
+    text-align: right;
+}
+
+/* Teks Peringatan Merah Kecokelatan */
+.text-maroon-note {
+    color: #991B1B;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Tombol Keluar Biru */
+.btn-logout-blue {
+    background-color: #1D75E8;
+    color: #FFFFFF;
+    border: 1.5px solid #0F172A;
+    border-radius: 14px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-logout-blue:hover {
+    background-color: #1558B0;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* Tab Pill Laporan Saya (Aktif / Selesai) */
+.tab-pill-btn {
+    border-radius: 50px;
+    padding: 0.35rem 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #0F172A;
+    background-color: #FFFFFF;
+    color: #0F172A;
+    transition: all 0.2s ease;
+}
+
+.tab-pill-btn.active {
+    background-color: #2E2A72;
+    color: #FFFFFF;
+    border-color: #2E2A72;
+}
+
+/* Kartu Mini Item Laporan */
+.report-mini-card {
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background-color: #FFFFFF;
+}
+
+.report-icon-box {
+    width: 48px;
+    height: 48px;
+    background-color: #60A5FA;
+    color: #B91C1C;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.link-mark-returned {
+    color: #991B1B;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-mark-returned:hover {
+    text-decoration: underline;
+    color: #7F1D1D;
+}
+
+/* Badge Status Kanan Mini Card */
+.badge-status-found {
+    background-color: #86EFAC;
+    color: #064E3B;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.badge-status-lost {
+    background-color: #991B1B;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.35rem 1.1rem;
+    border-radius: 50px;
+    white-space: nowrap;
+}
