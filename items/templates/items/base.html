@@ -5,50 +5,160 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}BarangSiapa? - Lost & Found Fasilkom{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #EAF0FF;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0F172A;
+        }
 
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        /* Retro Browser Navbar */
+        .retro-navbar {
+            background-color: #FFFFFF;
+            border: 2px solid #0F172A;
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px #0F172A;
+            padding: 0.65rem 1.25rem;
+            margin-top: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
 
-    <!-- Bootstrap 5 CSS & Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'items/css/home.css' %}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        .window-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: 12px;
+        }
 
-</head> 
+        .window-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1.5px solid #0F172A;
+            display: inline-block;
+        }
+        .dot-red { background-color: #991B1B; }
+        .dot-yellow { background-color: #EBE07A; }
+        .dot-green { background-color: #86EFAC; }
+
+        .retro-brand {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #991B1B !important;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-link-retro {
+            color: #0F172A !important;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.35rem 0.75rem !important;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-retro:hover,
+        .nav-link-retro.active-nav {
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .btn-report-retro {
+            background-color: #1A2151;
+            color: #FFFFFF !important;
+            border: 1.5px solid #0F172A;
+            border-radius: 999px;
+            padding: 0.45rem 1.15rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-report-retro:hover {
+            background-color: #1D75E8;
+            transform: translate(-1px, -1px);
+            box-shadow: 2px 2px 0px #0F172A;
+        }
+
+        .profile-pill-retro {
+            background-color: #FFFFFF;
+            border: 1.5px solid #0F172A;
+            border-radius: 999px;
+            padding: 0.25rem 0.9rem 0.25rem 0.3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #0F172A;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.15s ease;
+        }
+
+        .profile-pill-retro:hover {
+            background-color: #F8FAFC;
+            transform: translate(-1px, -1px);
+            box-shadow: 2px 2px 0px #0F172A;
+        }
+
+        .profile-avatar-retro {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #EBE07A;
+            border: 1.5px solid #0F172A;
+            color: #0F172A;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
 <body>
+    <div class="container" style="max-width: 1050px;">
+        <nav class="navbar navbar-expand-lg retro-navbar">
+            <div class="container-fluid px-1">
+                <a class="retro-brand" href="/">
+                    <span class="window-dots">
+                        <span class="window-dot dot-red"></span>
+                        <span class="window-dot dot-yellow"></span>
+                        <span class="window-dot dot-green"></span>
+                    </span>
+                    BarangSiapa?
+                </a>
 
-    <!-- Floating Pill Navbar -->
-    <div class="container">
-        <nav class="navbar navbar-expand-lg navbar-floating">
-            <div class="container-fluid px-2">
-                <a class="brand-logo" href="/">BarangSiapa?</a>
-
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <button class="navbar-toggler border-dark" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
-                    <ul class="navbar-nav align-items-lg-center gap-3 gap-lg-4 mt-3 mt-lg-0">
+                    <ul class="navbar-nav align-items-lg-center gap-2 gap-lg-3 mt-3 mt-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link nav-link-custom" href="/">Home</a>
+                            <a class="nav-link nav-link-retro {% if request.path == '/' %}active-nav{% endif %}" href="/">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link nav-link-custom" href="/#cara-kerja">Tutorial</a>
+                            <a class="nav-link nav-link-retro" href="/#cara-kerja">Tutorial</a>
                         </li>
                         <li class="nav-item">
-                            <a class="btn btn-report-nav" href="{% url 'lapor' %}">+ Report an Item</a>
+                            <a class="btn btn-report-retro" href="{% url 'lapor' %}">+ Report an Item</a>
                         </li>
                         <li class="nav-item">
                             {% if user.is_authenticated %}
-                                <a href="{% url 'profile' %}" class="profile-pill">
-                                    <span class="profile-avatar">{{ user.username|slice:":2"|upper }}</span>
+                                <a href="{% url 'profile' %}" class="profile-pill-retro">
+                                    <span class="profile-avatar-retro">{{ user.username|slice:":2"|upper }}</span>
                                     <span>{{ user.first_name|default:user.username }}</span>
                                 </a>
                             {% else %}
-                                <a href="{% url 'profile' %}" class="profile-pill">
-                                    <span class="profile-avatar">TP</span>
+                                <a href="{% url 'profile' %}" class="profile-pill-retro">
+                                    <span class="profile-avatar-retro">TP</span>
                                     <span>Timothy</span>
                                 </a>
                             {% endif %}
@@ -59,17 +169,11 @@
         </nav>
     </div>
 
-    <!-- Konten Utama Halaman -->
-    <main class="container my-4">
+    <main class="container pb-5" style="max-width: 1050px;">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Footer -->
-    <footer class="text-center py-4 mt-5 text-muted small">
-        <strong>BarangSiapa?</strong> &bull; Proyek Akhir DDP1 Fasilkom UI
-    </footer>
-
-    <!-- Bootstrap 5 JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
