@@ -172,3 +172,66 @@
     border-radius: 50px;
     white-space: nowrap;
 }
+
+/* 1. Retro Pill Banner (Sesuai Foto 1) */
+.retro-profile-banner {
+    background-color: #1D75E8;
+    border: 2px solid #0F172A;
+    border-radius: 999px;
+    padding: 0.65rem 1.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 4px 4px 0px #0F172A;
+    margin-bottom: 1.75rem;
+}
+
+.retro-profile-pill {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1.5px solid #0F172A;
+    border-radius: 999px;
+    padding: 0.3rem 1.1rem;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.retro-banner-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.retro-banner-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #0F172A;
+    display: inline-block;
+}
+
+/* 2. Hard Shadow & Retro Border pada Kartu Layout Foto 2 */
+.profile-card,
+.report-card,
+.contact-card,
+.card.border-dark {
+    border: 2px solid #0F172A !important;
+    border-radius: 20px !important;
+    box-shadow: 4px 4px 0px #0F172A !important;
+}
+
+/* Kotak Avatar Kuning TP */
+.profile-avatar-box,
+.avatar-box {
+    border: 2px solid #0F172A !important;
+    box-shadow: 2px 2px 0px #0F172A !important;
+}
+
+/* Tombol Keluar */
+.btn-logout {
+    border: 2px solid #0F172A !important;
+    box-shadow: 3px 3px 0px #0F172A !important;
+}

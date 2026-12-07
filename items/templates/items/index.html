@@ -1,40 +1,89 @@
 {% extends 'items/base.html' %}
 {% load static %}
 
+{% block title %}BarangSiapa? - Lost & Found Fasilkom{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'items/css/home.css' %}">
+{% endblock %}
+
 {% block content %}
 
-<!-- 1. Hero Banner -->
-<section class="hero-banner text-center text-white mx-auto" style="max-width: 1050px;">
-    <div class="hero-badge mb-3">Lost &amp; Found Civitas Fasilkom</div>
-    <h1 class="fw-bold display-6 mb-2">Kamu kehilangan barang di Fasilkom? Yuk<br class="d-none d-md-inline"> cek di sini!</h1>
-    <p class="mb-4 text-dark fw-medium small">Temukan barangmu yang tertinggal atau bantu kembalikan temuanmu ke pemiliknya.</p>
+<!-- 1. Retro Browser Window Hero Banner -->
+<section class="retro-browser-window">
+    <div class="retro-browser-topbar">
+        <span class="retro-url-text">
+            <i class="bi bi-folder2-open"></i> barangsiapa.cs.ui.ac.id
+        </span>
+        <div class="retro-topbar-dots">
+            <span style="background-color: #FFFFFF;"></span>
+            <span style="background-color: #86EFAC;"></span>
+            <span style="background-color: #EBE07A;"></span>
+        </div>
+    </div>
 
-    <!-- Search Bar -->
-    <form method="GET" action="" class="search-pill-wrapper d-flex align-items-center">
-        <input type="text" name="q" value="{{ request.GET.q }}" class="form-control search-pill-input" placeholder="Cari nama barang...">
-        <button type="submit" class="btn btn-search-maroon ms-2">Cari</button>
-    </form>
+    <div class="retro-browser-body">
+        <div class="retro-hero-badge">
+            <i class="bi bi-emoji-smile"></i> Lost &amp; Found Civitas Fasilkom
+        </div>
+
+        <h1 class="fw-bold display-6 mb-3">
+            Kamu kehilangan barang di<br class="d-none d-md-inline"> Fasilkom? Yuk cek di sini!
+        </h1>
+
+        <div>
+            <span class="retro-hero-subpill">
+                Temukan barangmu yang tertinggal atau bantu kembalikan temuanmu ke pemiliknya.
+            </span>
+        </div>
+
+        <form method="GET" action="{% url 'index' %}" class="retro-search-form">
+            <i class="bi bi-search text-muted me-2"></i>
+            <input type="text" name="q" value="{{ request.GET.q|default:'' }}" class="retro-search-input" placeholder="Cari nama barang...">
+            <button type="submit" class="retro-search-btn">Cari</button>
+        </form>
+    </div>
 </section>
 
-<!-- 2. Filter Kategori -->
-<section class="d-flex flex-wrap justify-content-center gap-3 my-4 pt-2">
-    <a href="?" class="pill-cat cat-semua {% if not request.GET.kategori %}active-ring{% endif %}">Semua</a>
-    <a href="?kategori=Kartu & Dokumen" class="pill-cat cat-kartu {% if request.GET.kategori == 'Kartu & Dokumen' %}active-ring{% endif %}">Kartu &amp; Dokumen</a>
-    <a href="?kategori=Aksesoris" class="pill-cat cat-aksesoris {% if request.GET.kategori == 'Aksesoris' %}active-ring{% endif %}">Aksesoris</a>
-    <a href="?kategori=Alat Tulis & Buku" class="pill-cat cat-alat-tulis {% if request.GET.kategori == 'Alat Tulis & Buku' %}active-ring{% endif %}">Alat Tulis &amp; Buku</a>
-    <a href="?kategori=Lainnya" class="pill-cat cat-lainnya {% if request.GET.kategori == 'Lainnya' %}active-ring{% endif %}">Lainnya</a>
+<!-- 2. Tombol Kategori Warna-Warni Asli (Dengan Border & Shadow Retro) -->
+<section class="retro-category-bar">
+    <a href="?kategori=" class="cat-pill-retro cat-semua">Semua</a>
+    <a href="?kategori=Kartu & Dokumen" class="cat-pill-retro cat-kartu">Kartu &amp; Dokumen</a>
+    <a href="?kategori=Aksesoris" class="cat-pill-retro cat-aksesoris">Aksesoris</a>
+    <a href="?kategori=Alat Tulis & Buku" class="cat-pill-retro cat-atk">Alat Tulis &amp; Buku</a>
+    <a href="?kategori=Lainnya" class="cat-pill-retro cat-lainnya">Lainnya</a>
 </section>
 
-<!-- 3. Grid Katalog Barang (3 Kolom) -->
-<section class="mx-auto my-4" style="max-width: 960px;">
-    <div class="row row-cols-1 row-cols-md-3 g-4">
+<!-- 3. Section Divider: Laporan Barang Terbaru -->
+<div class="retro-section-strip">
+    <span class="retro-strip-pill">
+        <i class="bi bi-folder-fill text-primary"></i> Laporan Barang Terbaru
+    </span>
+    <div class="retro-topbar-dots">
+        <span style="background-color: #FFFFFF; border: 1px solid #0F172A;"></span>
+        <span style="background-color: #EBE07A; border: 1px solid #0F172A;"></span>
+        <span style="background-color: #86EFAC; border: 1px solid #0F172A;"></span>
+    </div>
+</div>
+
+<!-- 4. Horizontal Slider (Layout Kartu Item Asli Kamu + Retro Shadow) -->
+<section class="items-slider-wrapper">
+    <button type="button" class="slider-arrow-btn slider-arrow-prev" onclick="slideItems(-1)" aria-label="Sebelumnya">
+        <i class="bi bi-chevron-left fw-bold"></i>
+    </button>
+
+    <button type="button" class="slider-arrow-btn slider-arrow-next" onclick="slideItems(1)" aria-label="Berikutnya">
+        <i class="bi bi-chevron-right fw-bold"></i>
+    </button>
+
+    <div class="items-slider-track" id="itemsSliderTrack">
         {% for item in items %}
-        <div class="col">
-            <a href="#" class="text-decoration-none text-dark">
+        <div class="items-slide-item">
+            <a href="{% url 'detail' item.pk %}" class="text-decoration-none text-dark d-block h-100">
                 <div class="card item-card position-relative">
                     <!-- Badge Status -->
-                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 {% if item.is_returned %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">
-                        {% if item.is_returned %}Sudah Kembali{% else %}Dicari{% endif %}
+                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 {% if item.is_returned %}bg-success-subtle text-success{% else %}bg-danger text-white{% endif %}">
+                        {% if item.is_returned %}Ditemukan{% else %}Dicari{% endif %}
                     </span>
 
                     <!-- Foto Barang -->
@@ -48,67 +97,126 @@
 
                     <!-- Info Singkat Barang -->
                     <div class="card-body p-3">
-                        <h6 class="fw-bold mb-1">{{ item.nama_barang }}</h6>
-                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>{{ item.lokasi }}</p>
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <h6 class="fw-bold mb-0">{{ item.nama_barang }}</h6>
+                            <span class="detail-arrow-icon" title="Lihat Detail">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            <i class="bi bi-geo-alt me-1"></i>{{ item.lokasi }}
+                        </p>
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge rounded-pill bg-light text-dark border">{{ item.kategori }}</span>
-                            <span class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-arrow-right"></i></span>
+                            <span class="badge bg-light text-dark border">{{ item.kategori }}</span>
+                            <small class="text-muted">{{ item.created_at|timesince }} lalu</small>
                         </div>
                     </div>
                 </div>
             </a>
         </div>
         {% empty %}
-        <!-- Dummy Data Sementara Sebelum Database Terhubung -->
-        <div class="col">
-            <a href="#" class="text-decoration-none text-dark">
+        <!-- Dummy Card 1 -->
+        <div class="items-slide-item">
+            <a href="#" class="text-decoration-none text-dark d-block h-100">
                 <div class="card item-card position-relative">
-                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 bg-danger-subtle text-danger">Dicari</span>
+                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 bg-danger text-white">
+                        Dicari
+                    </span>
                     <div class="item-card-img d-flex align-items-center justify-content-center text-muted">
-                        <i class="bi bi-image fs-1"></i>
+                        <i class="bi bi-cup-straw fs-1"></i>
                     </div>
                     <div class="card-body p-3">
-                        <h6 class="fw-bold mb-1">KTM atas nama Timothy</h6>
-                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>Gedung Baru, lt. 2</p>
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <h6 class="fw-bold mb-0">Tumbler maroon</h6>
+                            <span class="detail-arrow-icon"><i class="bi bi-arrow-up-right"></i></span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            <i class="bi bi-geo-alt me-1"></i>Lab Komputer A1.04
+                        </p>
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge rounded-pill bg-light text-dark border">Kartu & Dokumen</span>
-                            <span class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-arrow-right"></i></span>
+                            <span class="badge bg-light text-dark border">Botol Minum</span>
+                            <small class="text-muted">2 jam lalu</small>
                         </div>
                     </div>
                 </div>
             </a>
         </div>
-        <div class="col">
-            <a href="#" class="text-decoration-none text-dark">
+
+        <!-- Dummy Card 2 -->
+        <div class="items-slide-item">
+            <a href="#" class="text-decoration-none text-dark d-block h-100">
                 <div class="card item-card position-relative">
-                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 bg-danger-subtle text-danger">Dicari</span>
+                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 bg-success-subtle text-success">
+                        Ditemukan
+                    </span>
                     <div class="item-card-img d-flex align-items-center justify-content-center text-muted">
-                        <i class="bi bi-image fs-1"></i>
+                        <i class="bi bi-person-vcard fs-1"></i>
                     </div>
                     <div class="card-body p-3">
-                        <h6 class="fw-bold mb-1">Tumbler maroon</h6>
-                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>Lab Komputer A1.04</p>
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <h6 class="fw-bold mb-0">KTM atas nama Timothy</h6>
+                            <span class="detail-arrow-icon"><i class="bi bi-arrow-up-right"></i></span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            <i class="bi bi-geo-alt me-1"></i>Pos Satpam Gedung Baru
+                        </p>
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge rounded-pill bg-light text-dark border">Aksesoris</span>
-                            <span class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-arrow-right"></i></span>
+                            <span class="badge bg-light text-dark border">Kartu Identitas</span>
+                            <small class="text-muted">5 jam lalu</small>
                         </div>
                     </div>
                 </div>
             </a>
         </div>
-        <div class="col">
-            <a href="#" class="text-decoration-none text-dark">
+
+        <!-- Dummy Card 3 -->
+        <div class="items-slide-item">
+            <a href="#" class="text-decoration-none text-dark d-block h-100">
                 <div class="card item-card position-relative">
-                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 bg-success-subtle text-success">Sudah Kembali</span>
+                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 bg-danger text-white">
+                        Dicari
+                    </span>
                     <div class="item-card-img d-flex align-items-center justify-content-center text-muted">
-                        <i class="bi bi-image fs-1"></i>
+                        <i class="bi bi-earbuds fs-1"></i>
                     </div>
                     <div class="card-body p-3">
-                        <h6 class="fw-bold mb-1">Flashdisk hitam 32GB</h6>
-                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>Kantin Fasilkom</p>
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <h6 class="fw-bold mb-0">Case TWS Putih</h6>
+                            <span class="detail-arrow-icon"><i class="bi bi-arrow-up-right"></i></span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            <i class="bi bi-geo-alt me-1"></i>Kantin Fasilkom (Kansil)
+                        </p>
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge rounded-pill bg-light text-dark border">Lainnya</span>
-                            <span class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-arrow-right"></i></span>
+                            <span class="badge bg-light text-dark border">Elektronik</span>
+                            <small class="text-muted">1 hari lalu</small>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Dummy Card 4 (Untuk Tes Geser) -->
+        <div class="items-slide-item">
+            <a href="#" class="text-decoration-none text-dark d-block h-100">
+                <div class="card item-card position-relative">
+                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 bg-success-subtle text-success">
+                        Ditemukan
+                    </span>
+                    <div class="item-card-img d-flex align-items-center justify-content-center text-muted">
+                        <i class="bi bi-umbrella fs-1"></i>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <h6 class="fw-bold mb-0">Payung Lipat Biru</h6>
+                            <span class="detail-arrow-icon"><i class="bi bi-arrow-up-right"></i></span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            <i class="bi bi-geo-alt me-1"></i>Perpustakaan Fasilkom
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-light text-dark border">Lainnya</span>
+                            <small class="text-muted">2 hari lalu</small>
                         </div>
                     </div>
                 </div>
@@ -118,28 +226,72 @@
     </div>
 </section>
 
-<!-- 4. Panduan Cara Kerja (3 Kotak Bawah) -->
-<section id="cara-kerja" class="mx-auto mt-5 pt-2" style="max-width: 1050px;">
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-        <div class="col">
-            <div class="step-card step-maroon">
-                <h6 class="fw-bold mb-2">1. Temukan Barang</h6>
-                <p class="small mb-0 opacity-90">Cek temukan barang yang ingin dicari</p>
+<!-- 5. Section Divider: Cara Kerja BarangSiapa? -->
+<div id="cara-kerja" class="retro-section-strip">
+    <span class="retro-strip-pill yellow">
+        <i class="bi bi-book-half"></i> Cara Kerja BarangSiapa?
+    </span>
+    <div class="retro-topbar-dots">
+        <span style="background-color: #FFFFFF; border: 1px solid #0F172A;"></span>
+        <span style="background-color: #EBE07A; border: 1px solid #0F172A;"></span>
+        <span style="background-color: #86EFAC; border: 1px solid #0F172A;"></span>
+    </div>
+</div>
+
+<!-- 6. 3-Step Tutorial Cards -->
+<section class="row g-4 mb-4">
+    <!-- Step 01 -->
+    <div class="col-12 col-md-4">
+        <div class="retro-step-card step-card-crimson">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="retro-step-badge" style="background-color: #EBE07A;">STEP 01</span>
+                <i class="bi bi-search fs-5"></i>
             </div>
+            <h5 class="fw-bold mb-2">1. Temukan Barang</h5>
+            <p class="small mb-0 opacity-75">
+                Cek temuan barang yang ingin dicari di lingkungan Fasilkom.
+            </p>
         </div>
-        <div class="col">
-            <div class="step-card step-blue">
-                <h6 class="fw-bold mb-2">2. Unggah Foto &amp; Info</h6>
-                <p class="small mb-0 opacity-90">Unggah foto dan info yang ingin dibagikan.</p>
+    </div>
+
+    <!-- Step 02 -->
+    <div class="col-12 col-md-4">
+        <div class="retro-step-card step-card-white">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="retro-step-badge" style="background-color: #86EFAC;">STEP 02</span>
+                <i class="bi bi-camera fs-5 text-primary"></i>
             </div>
+            <h5 class="fw-bold mb-2">2. Unggah Foto &amp; Info</h5>
+            <p class="small text-muted mb-0">
+                Unggah foto dan info barang yang ingin dibagikan.
+            </p>
         </div>
-        <div class="col">
-            <div class="step-card step-maroon">
-                <h6 class="fw-bold mb-2">3. Kembalikan</h6>
-                <p class="small mb-0 opacity-90">Kembalikan barang pada pemiliknya.</p>
+    </div>
+
+    <!-- Step 03 -->
+    <div class="col-12 col-md-4">
+        <div class="retro-step-card step-card-navy">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="retro-step-badge" style="background-color: #EBE07A;">STEP 03</span>
+                <i class="bi bi-hand-thumbs-up fs-5"></i>
             </div>
+            <h5 class="fw-bold mb-2">3. Kembalikan</h5>
+            <p class="small mb-0 opacity-75">
+                Kembalikan barang pada pemiliknya lewat kontak SSO.
+            </p>
         </div>
     </div>
 </section>
+
+<script>
+function slideItems(direction) {
+    const track = document.getElementById('itemsSliderTrack');
+    const card = track.querySelector('.items-slide-item');
+    if (card) {
+        const scrollAmount = card.offsetWidth + 24;
+        track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+}
+</script>
 
 {% endblock %}
