@@ -21,7 +21,7 @@
 
     <div class="ff-layout">
 
-      <!-- Kolom kiri: isian -->
+      <!-- Kolom kiri (isian) -->
       <section class="ff-card">
 
         {% if form.errors %}
@@ -85,60 +85,66 @@
           {% for e in form.deskripsi.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
         </div>
 
-        <div class="ff-field ff-row ff-row--2">
+        <div class="ff-field ff-section">
+          <span class="ff-label">Kontak Pelapor</span>
+          <div class="ff-chips">
+            <label class="ff-chip">
+              <input type="radio" name="kanal" value="whatsapp"
+                     {% if form.kanal.value != 'line' and form.kanal.value != 'instagram' %}checked{% endif %}>
+              <span>WhatsApp</span>
+            </label>
+            <label class="ff-chip">
+              <input type="radio" name="kanal" value="line" {% if form.kanal.value == 'line' %}checked{% endif %}>
+              <span>Line</span>
+            </label>
+            <label class="ff-chip">
+              <input type="radio" name="kanal" value="instagram" {% if form.kanal.value == 'instagram' %}checked{% endif %}>
+              <span>Instagram</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ff-row ff-row--2">
           <div>
-            <label class="ff-label" for="pelapor">Pelapor</label>
+            <label class="ff-label" for="pelapor">Nama pelapor</label>
             <!-- TODO: isi otomatis dari akun SSO dan buat readonly kalau login sudah ada -->
             <input class="ff-input {% if form.pelapor.errors %}ff-input--error{% endif %}" type="text" id="pelapor" name="pelapor"
                    placeholder="Nama pelapor" value="{{ form.pelapor.value|default:'' }}">
             {% for e in form.pelapor.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
           </div>
           <div>
-            <span class="ff-label">Kontak</span>
-            <div class="ff-chips">
-              <label class="ff-chip">
-                <input type="radio" name="kanal" value="whatsapp"
-                       {% if form.kanal.value != 'line' and form.kanal.value != 'instagram' %}checked{% endif %}>
-                <span>WhatsApp</span>
-              </label>
-              <label class="ff-chip">
-                <input type="radio" name="kanal" value="line" {% if form.kanal.value == 'line' %}checked{% endif %}>
-                <span>Line</span>
-              </label>
-              <label class="ff-chip">
-                <input type="radio" name="kanal" value="instagram" {% if form.kanal.value == 'instagram' %}checked{% endif %}>
-                <span>Instagram</span>
-              </label>
+            <label class="ff-label" for="kontak" id="kontak-label">Nomor WhatsApp</label>
+            <div class="ff-input-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <input class="ff-input {% if form.kontak.errors %}ff-input--error{% endif %}" type="text" id="kontak" name="kontak"
+                     placeholder="Contoh: 81234567890" value="{{ form.kontak.value|default:'' }}">
             </div>
+            {% for e in form.kontak.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
           </div>
         </div>
-
-        <div class="ff-field">
-          <label class="ff-label" for="kontak" id="kontak-label">Nomor WhatsApp</label>
-          <div class="ff-input-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            <input class="ff-input {% if form.kontak.errors %}ff-input--error{% endif %}" type="text" id="kontak" name="kontak"
-                   placeholder="Contoh: 81234567890" value="{{ form.kontak.value|default:'' }}">
-          </div>
-          <p class="ff-hint">Hanya dapat dilihat oleh civitas yang sudah login</p>
-          {% for e in form.kontak.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
-        </div>
+        <p class="ff-hint ff-field">Kontak hanya dapat dilihat oleh civitas yang sudah login</p>
 
         <button class="ff-btn-pink" type="submit">Kirim Laporan</button>
       </section>
 
-      <!-- Kolom kanan: foto (tingginya mengikuti kolom kiri) -->
+      <!-- Kolom kanan: foto (tinggi sama rata) -->
       <aside class="ff-upload">
-        <label class="ff-upload__box" for="foto">
-          <i class="bi bi-upload ff-upload__icon" aria-hidden="true"></i>
-          <strong>Unggah Foto (Opsional)</strong>
-          <span class="ff-upload__hint">JPG atau PNG, maks. 2 MB</span>
-        </label>
-        <input type="file" id="foto" name="foto" accept="image/jpeg,image/png" hidden>
-        <p class="ff-error" id="foto-error" hidden>Maksimal 2 MB JPG/PNG, coba pilih foto lain</p>
-        {% for e in form.foto.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
-        <div class="ff-upload__box ff-upload__preview" id="preview">Preview Foto</div>
-        <button class="ff-remove" type="button" id="foto-hapus" hidden><i class="bi bi-trash" aria-hidden="true"></i> Hapus foto</button>
+        <div class="ff-card">
+          <label class="ff-upload__drop" for="foto">
+            <i class="bi bi-upload ff-upload__icon" aria-hidden="true"></i>
+            <strong>Unggah Foto (Opsional)</strong>
+            <span class="ff-upload__hint">JPG atau PNG, maks. 2 MB</span>
+            <span class="ff-upload__button">Pilih File Foto</span>
+          </label>
+          <input type="file" id="foto" name="foto" accept="image/jpeg,image/png" hidden>
+          <p class="ff-error" id="foto-error" hidden>Maksimal 2 MB JPG/PNG, coba pilih foto lain</p>
+          {% for e in form.foto.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
+        </div>
+        <div class="ff-card ff-preview-card">
+          <span class="ff-label">Preview Foto</span>
+          <div class="ff-upload__box ff-upload__preview" id="preview">Belum ada foto yang dipilih</div>
+          <button class="ff-remove" type="button" id="foto-hapus" hidden><i class="bi bi-trash" aria-hidden="true"></i> Hapus foto</button>
+        </div>
       </aside>
 
     </div>
@@ -147,7 +153,7 @@
 
 <script>
   (function () {
-    // Preview foto sebelum dikirim, dengan batas 2 MB dan hanya JPG/PNG
+    // Preview foto, dengan batas 2 MB dan hanya JPG/PNG
     const MAKS_FOTO = 2 * 1024 * 1024;
     const foto = document.getElementById("foto");
     const preview = document.getElementById("preview");
@@ -155,7 +161,7 @@
     const hapusFoto = document.getElementById("foto-hapus");
     function resetFoto() {
       foto.value = "";
-      preview.textContent = "Preview Foto";
+      preview.textContent = "Belum ada foto yang dipilih";
       hapusFoto.hidden = true;
     }
     foto.addEventListener("change", () => {
@@ -178,7 +184,7 @@
       resetFoto();
     });
 
-    // Label dan contoh isian kontak mengikuti kanal yang dipilih
+    // Label dan contoh isian kontak sesuai aplikasi
     const teks = {
       whatsapp: ["Nomor WhatsApp", "Contoh: 81234567890"],
       line: ["ID Line", "Contoh: id_line_kamu"],
@@ -192,7 +198,7 @@
     document.querySelectorAll('input[name="kanal"]').forEach((radio) => radio.addEventListener("change", updateKontak));
     updateKontak();
 
-    // Penghitung karakter Deskripsi (10 sampai 100)
+    // Penghitung karakter Deskripsi (10-100)
     const deskripsi = document.getElementById("deskripsi");
     const counter = document.getElementById("deskripsi-counter");
     function updateCounter() {
@@ -204,7 +210,7 @@
     deskripsi.addEventListener("input", updateCounter);
     updateCounter();
 
-    // Tanggal tidak boleh di masa depan (memakai tanggal di perangkat pengguna)
+    // Pemilihan tanggal tidak boleh masa depan
     const tanggal = document.getElementById("tanggal");
     const tanggalError = document.getElementById("tanggal-error");
     function hariIni() {
@@ -220,7 +226,13 @@
     }
     tanggal.addEventListener("change", cekTanggal);
     tanggal.closest("form").addEventListener("submit", (e) => {
-      if (!cekTanggal()) { e.preventDefault(); tanggal.focus(); }
+      if (!cekTanggal()) { e.preventDefault(); tanggal.focus(); return; }
+      // Sesuaikan nomor WA
+      const kontak = document.getElementById("kontak");
+      const kanal = document.querySelector('input[name="kanal"]:checked').value;
+      if (kanal === "whatsapp" && /^[+\d\s-]+$/.test(kontak.value)) {
+        kontak.value = kontak.value.replace(/\D/g, "").replace(/^(62|0)/, "");
+      }
     });
   })();
 </script>
