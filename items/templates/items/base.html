@@ -35,14 +35,14 @@
                             <a class="nav-link nav-link-custom" href="/">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link nav-link-custom" href="#cara-kerja">Tutorial</a>
+                            <a class="nav-link nav-link-custom" href="/#cara-kerja">Tutorial</a>
                         </li>
                         <li class="nav-item">
                             <a class="btn btn-report-nav" href="{% url 'lapor' %}">+ Report an Item</a>
                         </li>
                         <li class="nav-item">
                             {% if user.is_authenticated %}
-                                <a href="#" class="profile-pill">
+                                <a href="{% url 'profile' %}" class="profile-pill">
                                     <span class="profile-avatar">{{ user.username|slice:":2"|upper }}</span>
                                     <span>{{ user.first_name|default:user.username }}</span>
                                 </a>

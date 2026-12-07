@@ -191,3 +191,99 @@ body {
 .step-blue {
     background-color: #1D78E8;
 }
+
+/* Wrapper untuk tombol panah & container kartu */
+.items-slider-wrapper {
+    position: relative;
+}
+
+/* Container kartu horizontal yang bisa di-slide */
+.items-slider-track {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 0.5rem 0.25rem 1rem;
+    scrollbar-width: none; /* Sembunyikan scrollbar di Firefox */
+}
+
+.items-slider-track::-webkit-scrollbar {
+    display: none; /* Sembunyikan scrollbar di Chrome/Edge */
+}
+
+/* Lebar setiap kartu: pas 3 kartu di layar desktop */
+.items-slide-item {
+    flex: 0 0 calc((100% - 3rem) / 3);
+    scroll-snap-align: start;
+}
+
+/* Responsif untuk Tablet & HP */
+@media (max-width: 992px) {
+    .items-slide-item {
+        flex: 0 0 calc((100% - 1.5rem) / 2);
+    }
+}
+
+@media (max-width: 576px) {
+    .items-slide-item {
+        flex: 0 0 85%;
+    }
+}
+
+/* Tombol Panah Kiri & Kanan */
+.slider-arrow-btn {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 1.5px solid #0F172A;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.slider-arrow-btn:hover {
+    background-color: #1D75E8;
+    color: #FFFFFF;
+    border-color: #1D75E8;
+}
+
+.slider-arrow-prev {
+    left: -18px;
+}
+
+.slider-arrow-next {
+    right: -18px;
+}
+
+/* Ikon Panah Detail di Pojok Judul Kartu */
+.detail-arrow-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #CBD5E1;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.item-card:hover .detail-arrow-icon {
+    background-color: #1D75E8;
+    border-color: #1D75E8;
+    color: #FFFFFF;
+    transform: translate(2px, -2px);
+}
