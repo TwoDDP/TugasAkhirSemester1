@@ -11,6 +11,7 @@ urlpatterns = [
 
     path('profile/', views.profile, name='profile'),
     path('accounts/logout/', views.logout_view, name='logout'),
+    path('terima-kasih/', views.terima_kasih, name='terima_kasih'),
     path('<int:pk>/', views.item_detail, name='detail'),
     path('<int:pk>/komentar/', views.tambah_komentar, name='tambah_komentar'),
     path('<int:pk>/', views.item_detail, name='item_detail'),

@@ -45,11 +45,14 @@ def item_create(request):
             if request.user.is_authenticated:
                 item.reported_by = request.user
             item.save()
-            return redirect('index')
+            return redirect('terima_kasih')
     else:
         form = ItemForm()
 
     return render(request, 'items/form.html', {'form': form})
+
+def terima_kasih(request):
+    return render(request, 'items/terima_kasih.html')
     
 def item_update(request, pk):
     item = get_object_or_404(Item, pk=pk)
