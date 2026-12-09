@@ -58,8 +58,11 @@ class ItemForm(forms.ModelForm):
 
         if files is not None:
             files = files.copy()
+
             if 'foto' in files:
                 files['photo'] = files['foto']
+            elif 'image' in files:
+                files['photo'] = files['image']
 
         super().__init__(data, files, *args, **kwargs)
         self.fields['kategori'] = self.fields['category']
