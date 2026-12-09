@@ -131,4 +131,4 @@ def tambah_komentar(request, pk):
                 content=isi
             )
 
-    return redirect('detail', pk=item.pk)
+    return redirect('item_detail', pk=item.pk)
