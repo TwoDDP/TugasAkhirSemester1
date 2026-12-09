@@ -1,0 +1,47 @@
+{% extends 'items/base.html' %}
+{% load static %}
+
+{% block title %}Masuk ke BarangSiapa? - SSO UI{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'items/css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="login-page-wrapper" style="background-image: linear-gradient(rgba(15, 23, 42, 0.58), rgba(26, 33, 81, 0.68)), url('{% static 'items/img/fasilkom-bg.jpg' %}');">
+    
+    <div class="retro-login-window">
+        <!-- Top Bar Browser Window -->
+        <div class="retro-login-topbar">
+            <span class="sso-url-badge">sso.ui.ac.id</span>
+            <div class="login-window-dots">
+                <span style="background-color: #EBE07A;"></span>
+                <span style="background-color: #86EFAC;"></span>
+                <span style="background-color: #FFFFFF;"></span>
+            </div>
+        </div>
+
+        <!-- Body Kartu Login -->
+        <div class="retro-login-body">
+            <!-- Logo Panda Asli -->
+            <div class="panda-logo-wrapper">
+                <img src="{% static 'items/img/pacil-mascot.png' %}" alt="Logo Pacil">
+            </div>
+
+            <h2 class="fw-bold text-white mb-1">Masuk ke BarangSiapa?</h2>
+            <p class="text-white-50 small mb-4">Gunakan Akun SSO UI kamu</p>
+
+            <!-- Tombol Login SSO -->
+            <a href="#" class="btn-sso-retro mb-3">
+                <i class="bi bi-box-arrow-in-right me-2"></i> Login Dengan Akun SSO
+            </a>
+
+            <!-- Tombol Lihat Barang Tanpa Login -->
+            <a href="{% url 'index' %}" class="btn-guest-retro">
+                Lihat Barang Tanpa Login
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

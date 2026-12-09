@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ada gangguan - BarangSiapa?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'items/css/error.css' %}">
+</head>
+{# Halaman 500 sengaja berdiri sendiri (tanpa base.html) supaya tidak ikut error kalau sistem sedang bermasalah. #}
+<body class="er-body">
+  <div class="er-page">
+    <section class="er-card">
+      <div class="er-panda">
+        <img src="{% static 'items/img/pacil-mascot.png' %}" alt="Maskot panda Pacil">
+      </div>
+      <p class="er-code">Ups!</p>
+      <h1 class="er-title">Ada gangguan di sistem</h1>
+      <p class="er-text">Bukan salahmu. Coba muat ulang beberapa saat lagi.</p>
+      <div class="er-actions">
+        <button class="er-btn er-btn--maroon" type="button" onclick="location.reload()">Muat ulang</button>
+        <a class="er-btn er-btn--white" href="/">Kembali ke Beranda</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
