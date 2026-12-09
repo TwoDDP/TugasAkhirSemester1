@@ -14,14 +14,11 @@ class Item(models.Model):
         ('RESOLVED', 'Sudah Dikembalikan'),
     ]
     CATEGORY_CHOICES = [
-        ('Elektronik', 'Elektronik'),
-        ('Dokumen', 'Dokumen'),
-        ('Aksesori', 'Aksesori'),
-        ('Pakaian', 'Pakaian'),
-        ('Tas', 'Tas'),
-        ('Kunci', 'Kunci'),
-        ('Lainnya', 'Lainnya'),
-        ]
+    ('Kartu & Dokumen', 'Kartu & Dokumen'),
+    ('Aksesoris', 'Aksesoris'),
+    ('Alat Tulis & Buku', 'Alat Tulis & Buku'),
+    ('Lainnya', 'Lainnya'),
+    ]
         
     name = models.CharField(max_length=200)
     report_type = models.CharField(max_length=10, choices=REPORT_TYPES)
