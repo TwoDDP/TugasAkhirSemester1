@@ -47,11 +47,11 @@
 
 <!-- 2. Tombol Kategori Warna-Warni Asli (Dengan Border & Shadow Retro) -->
 <section class="retro-category-bar">
-    <a href="?kategori=" class="cat-pill-retro cat-semua">Semua</a>
-    <a href="?kategori=Kartu & Dokumen" class="cat-pill-retro cat-kartu">Kartu &amp; Dokumen</a>
-    <a href="?kategori=Aksesoris" class="cat-pill-retro cat-aksesoris">Aksesoris</a>
-    <a href="?kategori=Alat Tulis & Buku" class="cat-pill-retro cat-atk">Alat Tulis &amp; Buku</a>
-    <a href="?kategori=Lainnya" class="cat-pill-retro cat-lainnya">Lainnya</a>
+    <a href="?category=" class="cat-pill-retro cat-semua">Semua</a>
+    <a href="?category=Kartu & Dokumen" class="cat-pill-retro cat-kartu">Kartu &amp; Dokumen</a>
+    <a href="?category=Aksesoris" class="cat-pill-retro cat-aksesoris">Aksesoris</a>
+    <a href="?category=Alat Tulis & Buku" class="cat-pill-retro cat-atk">Alat Tulis &amp; Buku</a>
+    <a href="?category=Lainnya" class="cat-pill-retro cat-lainnya">Lainnya</a>
 </section>
 
 <!-- 3. Section Divider: Laporan Barang Terbaru -->
@@ -82,8 +82,8 @@
             <a href="{% url 'detail' item.pk %}" class="text-decoration-none text-dark d-block h-100">
                 <div class="card item-card position-relative">
                     <!-- Badge Status -->
-                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 {% if item.is_returned %}bg-success-subtle text-success{% else %}bg-danger text-white{% endif %}">
-                        {% if item.is_returned %}Ditemukan{% else %}Dicari{% endif %}
+                    <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 {% if item.tipe == 'ditemukan' %}bg-success-subtle text-success{% else %}bg-danger text-white{% endif %}">
+                        {% if item.tipe == 'ditemukan' %}Ditemukan{% else %}Dicari{% endif %}
                     </span>
 
                     <!-- Foto Barang -->
