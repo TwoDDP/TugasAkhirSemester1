@@ -138,9 +138,9 @@
             <span class="ff-upload__hint">JPG atau PNG, maks. 2 MB</span>
             <span class="ff-upload__button">Pilih File Foto</span>
           </label>
-          <input type="file" id="foto" name="photo" accept="image/jpeg,image/png" hidden>
+          <input type="file" id="foto" name="image" accept="image/jpeg,image/png" hidden>
           <p class="ff-error" id="foto-error" hidden>Maksimal 2 MB JPG/PNG, coba pilih foto lain</p>
-          {% for e in form.photo.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
+          {% for e in form.image.errors %}<p class="ff-error">{{ e }}</p>{% endfor %}
         </div>
         <div class="ff-card ff-preview-card">
           <span class="ff-label">Preview Foto</span>
@@ -148,9 +148,9 @@
           <button class="ff-remove" type="button" id="foto-hapus" hidden><i class="bi bi-trash" aria-hidden="true"></i> Hapus foto</button>
         </div>
       </aside>
+  </form>
 
     </div>
-  </form>
 </div>
 
 <script>
