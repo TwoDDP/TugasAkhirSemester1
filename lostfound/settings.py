@@ -36,15 +36,17 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'django.contrib.staticfiles', 'items'
+    'django.contrib.staticfiles',
+    'django_cas_ng',
+    'items',
 ]
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django_cas_ng.middleware.CASMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -125,3 +127,27 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'django_cas_ng.backends.CASBackend',
+]
+
+CAS_SERVER_URL = 'https://sso.ui.ac.id/cas2/'
+CAS_ADMIN_REDIRECT = False
+CAS_VERSION = '2'
+CAS_VERIFY_SSL_CERTIFICATE = True
+CAS_REDIRECT_TO_LOGIN = True
+import requests
+
+def cas_session_factory():
+    session = requests.Session()
+    session.headers.update({
+        'User-Agent': 'Mozilla/5.0'
+    })
+    return session
+
+CAS_SESSION_FACTORY = cas_session_factory
