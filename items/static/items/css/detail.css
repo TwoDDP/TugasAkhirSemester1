@@ -195,3 +195,7 @@ body:has(.dt-page) { background-color: #e6ebf8; }
 .dt-photo,
 .dt-desc,
 .dt-form__input { background: #ffffff; }
+
+/* ---------- Tombol hapus ---------- */
+.dt-btn--danger { background: #fff; color: var(--dt-maroon); }
+.dt-btn--danger:hover { background: #fdecea; color: var(--dt-maroon); }
