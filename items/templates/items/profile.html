@@ -50,19 +50,21 @@
                 <div class="text-start">
                     <div class="info-row">
                         <span class="info-label">NPM</span>
-                        <span class="info-value">{{ profile.npm|default:"2506123456" }}</span>
+                        <span class="info-value">{{ profile.npm|default:"-" }}</span>
                     </div>
                     <div class="info-row">
                         <span class="info-label">Fakultas</span>
-                        <span class="info-value">{{ profile.fakultas|default:"Ilmu Komputer" }}</span>
+                        <span class="info-value">{{ profile.fakultas|default:"-" }}</span>
                     </div>
                     <div class="info-row">
                         <span class="info-label">Email</span>
                         <span class="info-value">
-                            {% if user.is_authenticated and user.email %}
+                            {% if user.email %}
                                 {{ user.email }}
+                            {% elif user.username %}
+                                {{ user.username }}@ui.ac.id
                             {% else %}
-                                timothy@ui.ac.id
+                                -
                             {% endif %}
                         </span>
                     </div>
@@ -91,10 +93,10 @@
                 <!-- Tab Switcher (Aktif / Selesai) -->
                 <div class="d-flex gap-2 mb-3" role="tablist">
                     <button class="tab-pill-btn active" id="tab-aktif-btn" data-bs-toggle="tab" data-bs-target="#pane-aktif" type="button" role="tab">
-                        Aktif ({{ active_items|length|default:"2" }})
+                        Aktif ({{ active_items.count }})
                     </button>
                     <button class="tab-pill-btn" id="tab-selesai-btn" data-bs-toggle="tab" data-bs-target="#pane-selesai" type="button" role="tab">
-                        Selesai ({{ completed_items|length|default:"1" }})
+                        Selesai ({{ completed_items.count }})
                     </button>
                 </div>
 
@@ -110,50 +112,31 @@
                                         <i class="bi bi-box-seam"></i>
                                     </div>
                                     <div>
-                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">{{ item.nama_barang }}</div>
+                                        <a href="{% url 'item_detail' item.pk %}" class="fw-bold text-dark text-decoration-none" style="font-size: 0.95rem;">
+                                            {{ item.name }}
+                                        </a>
                                         <div class="text-muted" style="font-size: 0.78rem;">{{ item.lokasi }} · {{ item.created_at|date:"d M" }}</div>
-                                        <a href="#" class="link-mark-returned">Tandai sudah dikembalikan</a>
+                                        <form method="post" action="{% url 'tandai_kembali' item.pk %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="link-mark-returned border-0 bg-transparent p-0">
+                                                Tandai sudah dikembalikan
+                                            </button>
+                                        </form>
                                     </div>
                                 </div>
-                                {% if item.tipe == 'ditemukan' %}
+                                {% if item.item_type == 'FOUND' %}
                                     <span class="badge-status-found">Ditemukan</span>
                                 {% else %}
                                     <span class="badge-status-lost">Dicari</span>
                                 {% endif %}
                             </div>
                             {% empty %}
-                            <!-- Dummy Item Aktif 1 -->
-                            <div class="report-mini-card">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="report-icon-box">
-                                        <i class="bi bi-person-vcard"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">KTM atas nama Timothy</div>
-                                        <div class="text-muted" style="font-size: 0.78rem;">Di pos satpam · 25 Nov</div>
-                                        <a href="#" class="link-mark-returned">Tandai sudah dikembalikan</a>
-                                    </div>
-                                </div>
-                                <span class="badge-status-found">Ditemukan</span>
-                            </div>
-
-                            <!-- Dummy Item Aktif 2 -->
-                            <div class="report-mini-card">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="report-icon-box">
-                                        <i class="bi bi-cup-straw"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">Tumbler maroon</div>
-                                        <div class="text-muted" style="font-size: 0.78rem;">Belum ketemu · 24 Nov</div>
-                                        <a href="#" class="link-mark-returned">Tandai sudah dikembalikan</a>
-                                    </div>
-                                </div>
-                                <span class="badge-status-lost">Dicari</span>
+                            <div class="text-center text-muted py-4" style="font-size: 0.88rem;">
+                                Belum ada laporan aktif.
                             </div>
                             {% endfor %}
                         </div>
-                    </div>
+                     </div>
 
                     <!-- TAB SELESAI -->
                     <div class="tab-pane fade" id="pane-selesai" role="tabpanel">
@@ -165,28 +148,19 @@
                                         <i class="bi bi-check2-circle"></i>
                                     </div>
                                     <div>
-                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">{{ item.nama_barang }}</div>
-                                        <div class="text-muted" style="font-size: 0.78rem;">{{ item.lokasi }} · {{ item.created_at|date:"d M" }}</div>
+                                        <a href="{% url 'item_detail' item.pk %}" class="fw-bold text-dark text-decoration-none" style="font-size: 0.95rem;">
+                                            {{ item.name }}
+                                        </a>
+                                        <div class="text-muted" style="font-size: 0.78rem;">{{ item.location }} · {{ item.created_at|date:"d M" }}</div>
                                         <span class="text-success fw-semibold" style="font-size: 0.78rem;">Sudah dikembalikan</span>
                                     </div>
                                 </div>
                                 <span class="badge-status-found">Selesai</span>
                             </div>
                             {% empty %}
-                            <!-- Dummy Item Selesai -->
-                            <div class="report-mini-card">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="report-icon-box">
-                                        <i class="bi bi-usb-drive"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold text-dark" style="font-size: 0.95rem;">Flashdisk hitam 32GB</div>
-                                        <div class="text-muted" style="font-size: 0.78rem;">Kantin Fasilkom · 20 Nov</div>
-                                        <span class="text-success fw-semibold" style="font-size: 0.78rem;">Sudah dikembalikan</span>
-                                    </div>
+                            <div class="text-center text-muted py-4" style="font-size: 0.88rem;">
+                                Belum ada laporan yang selesai.
                                 </div>
-                                <span class="badge-status-found">Selesai</span>
-                            </div>
                             {% endfor %}
                         </div>
                     </div>
@@ -205,19 +179,19 @@
                         <span class="info-label d-flex align-items-center gap-2">
                             <i class="bi bi-whatsapp"></i> WhatsApp
                         </span>
-                        <span class="info-value">{{ profile.whatsapp|default:"+62 812 3456 7890" }}</span>
+                        <span class="info-value">{{ profile.whatsapp|default:"-" }}</span>
                     </div>
                     <div class="info-row">
                         <span class="info-label d-flex align-items-center gap-2">
                             <i class="bi bi-chat-dots"></i> Line
                         </span>
-                        <span class="info-value">{{ profile.line|default:"timothy_pacil" }}</span>
+                        <span class="info-value">{{ profile.line|default:"-" }}</span>
                     </div>
                     <div class="info-row">
                         <span class="info-label d-flex align-items-center gap-2">
                             <i class="bi bi-instagram"></i> Instagram
                         </span>
-                        <span class="info-value">{{ profile.instagram|default:"@timothy.pacil" }}</span>
+                        <span class="info-value">{{ profile.instagram|default:"-" }}</span>
                     </div>
                 </div>
 
