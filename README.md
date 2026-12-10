@@ -70,3 +70,40 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi di komputer lokal!
    ```bash
    git clone <https://github.com/TwoDDP/TugasAkhirSemester1.git>
    cd TugasAkhirSemester1
+
+2. **Buat dan aktifkan *virtual environment*:**
+   * **Windows:**
+     ```bash
+     python -m venv env
+     env\Scripts\activate
+     ```
+   * **macOS / Linux:**
+     ```bash
+     python3 -m venv env
+     source env/bin/activate
+     ```
+
+3. **Install seluruh *dependencies* yang dibutuhkan:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Lakukan migrasi *database*:**
+   ```bash
+   python manage.py makemigrations
+   python manage.py migrate
+   ```
+
+5. **Buat akun superuser (opsional, untuk akses admin & login lokal):**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+6. **Jalankan server lokal:**
+   ```bash
+   python manage.py runserver
+   ```
+
+7. **Akses aplikasi di browser:**
+   * Buka [http://127.0.0.1:8000/](http://127.0.0.1:8000/) untuk halaman utama, atau
+   * Buka [http://127.0.0.1:8000/accounts/local-login/](http://127.0.0.1:8000/accounts/local-login/) untuk masuk menggunakan akun lokal.
