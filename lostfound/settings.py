@@ -141,6 +141,7 @@ CAS_ADMIN_REDIRECT = False
 CAS_VERSION = '2'
 CAS_VERIFY_SSL_CERTIFICATE = True
 CAS_REDIRECT_TO_LOGIN = True
+CAS_LOGIN_NEXT_PAGE = '/'
 import requests
 
 def cas_session_factory():
@@ -151,3 +152,7 @@ def cas_session_factory():
     return session
 
 CAS_SESSION_FACTORY = cas_session_factory
+
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
