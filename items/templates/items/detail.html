@@ -7,10 +7,11 @@
 {# base.html belum punya block untuk CSS tambahan, jadi dimuat di sini. #}
 <link rel="stylesheet" href="{% static 'items/css/detail.css' %}">
 
-{# Bentuk "as" tidak error kalau URL-nya belum dibuat BE. #}
+{# Bentuk "as" tidak error kalau URL-nya belum ada (variabel jadi kosong). #}
 {% url 'tambah_komentar' item.pk as komentar_url %}
 {% url 'tandai_kembali' item.pk as kembali_url %}
-{% url 'cas_ng_login' as login_url %}
+{% url 'login' as login_url %}
+{% if not login_url %}{% url 'cas_ng_login' as login_url %}{% endif %}
 
 <div class="dt-page">
 
@@ -46,7 +47,7 @@
 
       <ul class="dt-meta">
         <li><i class="bi bi-geo-alt"></i>{{ item.lokasi }}</li>
-        <li><i class="bi bi-clock"></i>Dilaporkan {{ item.tanggal|date:"j M Y" }} oleh {{ item.pelapor }}</li>
+        <li><i class="bi bi-clock"></i>Dilaporkan {{ item.tanggal|date:"j M Y, H:i" }} oleh {{ item.pelapor }}</li>
       </ul>
 
       <div class="dt-desc">
@@ -60,22 +61,24 @@
             <i class="bi bi-chat"></i> Komentar
           </a>
 
-          {# Selama SSO belum dipasang (login_url kosong), semua tombol tetap tampil. #}
+          {# Kalau halaman login belum ada (login_url kosong), kontak tetap tampil untuk semua. #}
           {% if not item.is_returned %}
            {% if user.is_authenticated or not login_url %}
+            {% with nomor=item.kontak|cut:' '|cut:'-'|cut:'+' %}
             {% if item.kanal == 'whatsapp' %}
-              <a class="dt-btn dt-btn--maroon" href="https://wa.me/62{{ item.kontak|cut:' '|cut:'-' }}" target="_blank" rel="noopener">
+              <a class="dt-btn dt-btn--maroon" href="https://wa.me/{% if nomor|slice:':2' == '62' %}{{ nomor }}{% elif nomor|slice:':1' == '0' %}62{{ nomor|slice:'1:' }}{% else %}62{{ nomor }}{% endif %}?text=Halo%2C%20aku%20lihat%20laporan%20{{ item.nama_barang|urlencode }}%20di%20BarangSiapa%3F" target="_blank" rel="noopener">
                 <i class="bi bi-whatsapp"></i> Hubungi Pelapor
               </a>
             {% elif item.kanal == 'line' %}
-              <a class="dt-btn dt-btn--maroon" href="https://line.me/ti/p/~{{ item.kontak }}" target="_blank" rel="noopener">
+              <a class="dt-btn dt-btn--maroon" href="https://line.me/ti/p/~{{ item.kontak|cut:'@' }}" target="_blank" rel="noopener">
                 <i class="bi bi-chat-dots"></i> Hubungi Pelapor
               </a>
             {% elif item.kanal == 'instagram' %}
-              <a class="dt-btn dt-btn--maroon" href="https://instagram.com/{{ item.kontak }}" target="_blank" rel="noopener">
+              <a class="dt-btn dt-btn--maroon" href="https://instagram.com/{{ item.kontak|cut:'@' }}" target="_blank" rel="noopener">
                 <i class="bi bi-instagram"></i> Hubungi Pelapor
               </a>
             {% endif %}
+            {% endwith %}
            {% else %}
               <a class="dt-btn dt-btn--maroon" href="{{ login_url }}?next={{ request.path }}">Login untuk melihat kontak</a>
            {% endif %}
@@ -84,14 +87,17 @@
 
         {% if item.is_returned %}
           <p class="dt-note">Barang ini sudah dikembalikan ke pemiliknya.</p>
-        {% else %}
-          {# TODO BE: endpoint ini hanya boleh dipakai oleh pelapor. #}
+        {% elif user.is_authenticated and item.reported_by_id == user.id or user.is_staff %}
+          {# Hanya pembuat laporan (atau admin) yang melihat tombol ini. Backend tetap harus memeriksanya. #}
           <form method="post" action="{{ kembali_url }}">
             {% csrf_token %}
             <button class="dt-btn dt-btn--green" type="submit" {% if not kembali_url %}disabled{% endif %}>
               <i class="bi bi-check-circle"></i> Tandai sudah dikembalikan
             </button>
           </form>
+        {% endif %}
+
+        {% if not item.is_returned and login_url %}
           <p class="dt-hint"><i class="bi bi-lock"></i> Kontak hanya untuk civitas yang sudah login</p>
         {% endif %}
       </div>
@@ -104,7 +110,7 @@
     {% with daftar=item.komentar.all %}
       <div class="dt-comments__head">
         <h2>Komentar ({{ daftar|length }})</h2>
-        {% if user.is_authenticated %}<span>Terhubung SSO UI</span>{% endif %}
+        {% if user.is_authenticated %}<span>Masuk sebagai {{ user.get_full_name|default:user.username }}</span>{% endif %}
       </div>
 
       <ul class="dt-comments__list">
@@ -125,15 +131,18 @@
       </ul>
     {% endwith %}
 
-    {% if user.is_authenticated or not login_url %}
-    <form class="dt-form" method="post" action="{{ komentar_url }}">
-      {% csrf_token %}
-      <input class="dt-form__input" type="text" name="isi" maxlength="500" required
-             placeholder="Tulis informasi tambahan atau komentar..." aria-label="Tulis komentar">
-      <button class="dt-btn dt-btn--navy" type="submit" {% if not komentar_url %}disabled{% endif %}>Kirim</button>
-    </form>
+    {# Komentar wajib login karena model Comment butuh author. #}
+    {% if user.is_authenticated %}
+      <form class="dt-form" method="post" action="{{ komentar_url }}">
+        {% csrf_token %}
+        <input class="dt-form__input" type="text" name="isi" maxlength="500" required
+               placeholder="Tulis informasi tambahan atau komentar..." aria-label="Tulis komentar">
+        <button class="dt-btn dt-btn--navy" type="submit" {% if not komentar_url %}disabled{% endif %}>Kirim</button>
+      </form>
+    {% elif login_url %}
+      <a class="dt-btn dt-btn--navy" href="{{ login_url }}?next={{ request.path }}%23komentar">Login untuk berkomentar</a>
     {% else %}
-      <a class="dt-btn dt-btn--navy" href="{{ login_url }}?next={{ request.path }}%23komentar">Login SSO untuk berkomentar</a>
+      <p class="dt-note">Login diperlukan untuk berkomentar.</p>
     {% endif %}
   </section>
 
