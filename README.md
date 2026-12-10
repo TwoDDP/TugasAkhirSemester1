@@ -8,10 +8,10 @@ Website Lost & Found untuk mahasiswa Fasilkom UI.
 ## 1. Kelompok 2 (Kode Asdos:ZAYN)
 
 | Nama | NPM | Role | Tanggung jawab |
-|---|---|---|---|
-| Wong, Athena | 2606806950 | Frontend | ... |
-| Siti Kayla Dhiya Muthia |  2606860201 | Frontend | ... |
-| Yusuf Ammar Maulana | 2606888603 | Backend | ... |
+| :--- | :--- | :--- | :--- |
+| Siti Kayla Dhiya Muthia | 2606860201 | Frontend 1 | Merancang dan mengimplementasikan kerangka antarmuka utama (`base.html`), halaman beranda (`index.html`), halaman autentikasi (`login.html`), halaman profil pengguna (`profile.html`), serta integrasi data dinamis pada tampilan kartu barang dan filter kategori. |
+| Wong, Athena | 2606806950 | Frontend 2 | Merancang dan mengimplementasikan halaman formulir pelaporan barang hilang/temuan (`form.html`), halaman detail barang (`detail.html`), komponen kolom komentar, serta integrasi unggah foto dan tombol penanda status pengembalian barang. |
+| Yusuf Ammar Maulana | 2606888603 | Backend | Merancang skema database (`models.py`), logika bisnis dan *routing* URL (`views.py`, `urls.py`, `forms.py`), pengelolaan unggah file media (`MEDIA_URL`), serta integrasi autentikasi SSO UI (`django-cas-ng`) dan pemetaan profil civitas akademika. |
 
 BarangSiapa? — Platform Lost & Found Fasilkom UI
 
