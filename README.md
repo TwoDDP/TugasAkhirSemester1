@@ -68,5 +68,5 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi di komputer lokal!
 
 1. **Clone repositori ini:**
    ```bash
-   git clone <URL_REPOSITORY_GITHUB_KALIAN>
+   git clone <https://github.com/TwoDDP/TugasAkhirSemester1.git>
    cd TugasAkhirSemester1
