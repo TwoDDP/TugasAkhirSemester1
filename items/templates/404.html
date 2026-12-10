@@ -1,0 +1,22 @@
+{% extends 'items/base.html' %}
+{% load static %}
+
+{% block title %}Halaman tidak ditemukan - BarangSiapa?{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'items/css/error.css' %}">
+
+<div class="er-page">
+  <section class="er-card">
+    <div class="er-panda">
+      <img src="{% static 'items/img/pacil-mascot.png' %}" alt="Maskot panda Pacil">
+    </div>
+    <p class="er-code">404</p>
+    <h1 class="er-title">Halaman tidak ditemukan</h1>
+    <p class="er-text">Seperti barang hilang, halaman ini belum ketemu. Coba kembali ke Beranda.</p>
+    <div class="er-actions">
+      <a class="er-btn er-btn--maroon" href="/">Kembali ke Beranda</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
