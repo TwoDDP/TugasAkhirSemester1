@@ -30,6 +30,117 @@ Berdasarkan survei yang kami lakukan terhadap **22 mahasiswa Fasilkom UI** lewat
 
 Melalui **BarangSiapa?**, seluruh laporan barang hilang maupun barang temuan dikumpulkan dalam satu wadah terstruktur yang terintegrasi dengan akun **SSO UI**. Dengan itu, proses pencarian dan pengembalian barang menjadi lebih cepat, aman, dan terorganisir.
 
+Hasil: Survei Pengguna
+
+- **Responden (n):** 22 orang (19 mahasiswa angkatan 2026, 2 angkatan 2025, 1 angkatan 2023 atau sebelumnya)
+
+| Temuan | Hasil |
+|---|---|
+| Pernah kehilangan barang di kampus dalam 1 tahun terakhir | **14 dari 22 (64%)** |
+| Pernah menemukan barang milik orang lain | **15 dari 22 (68%)** |
+| Setuju bahwa info barang hilang di grup chat mudah tenggelam (skor 4 sampai 5) | **16 dari 22 (73%)**, rata-rata 4,09 dari 5 |
+| Tertarik memakai website seperti ini (skor 4 sampai 5) | **17 dari 22 (77%)**, rata-rata 4,32 dari 5 |
+| Pasti atau mungkin memakai saat kehilangan atau menemukan barang | **21 dari 22 (95%)** |
+
+### Masalah yang dialami
+
+**Barang yang hilang kembali?** (dari 14 yang pernah kehilangan)
+
+| Hasil | Jumlah | Persen |
+|---|---|---|
+| Kembali seluruhnya | 5 | 36% |
+| Kembali sebagian | 5 | 36% |
+| Tidak kembali | 3 | 21% |
+| Belum tahu | 1 | 7% |
+
+Hanya sekitar sepertiga barang yang kembali utuh. Kesulitan mencari barang dinilai **3,79 dari 5** (9 dari 14 responden memberi skor 4 sampai 5).
+
+**Cara mencari barang yang hilang** (boleh pilih lebih dari satu, n = 14)
+
+| Cara | Jumlah | Persen |
+|---|---|---|
+| Bertanya ke satpam atau petugas | 9 | 64% |
+| Mencari sendiri di sekitar kampus | 9 | 64% |
+| Bertanya langsung ke teman | 5 | 36% |
+| Memposting di grup chat angkatan atau kelas | 4 | 29% |
+| Tidak melakukan apa-apa | 2 | 14% |
+
+**Yang dilakukan saat menemukan barang orang lain** (boleh pilih lebih dari satu, n = 15)
+
+| Tindakan | Jumlah | Persen |
+|---|---|---|
+| Dititipkan ke satpam atau petugas | 11 | 73% |
+| Diposting di grup chat | 7 | 47% |
+| Dibiarkan di tempatnya | 6 | 40% |
+| Dicari pemiliknya langsung | 2 | 13% |
+
+Penemu dan pemilik belum punya satu tempat bertemu: 40% penemu membiarkan barangnya, dan pencarian bergantung pada satpam dan grup chat.
+
+**Jenis barang yang pernah hilang** (n = 14)
+
+| Barang | Jumlah |
+|---|---|
+| Alat tulis atau buku | 7 |
+| Flashdisk, charger, earphone, atau elektronik kecil | 6 |
+| Tumbler atau botol minum | 4 |
+| KTM atau kartu lainnya | 4 |
+| Tas atau dompet | 3 |
+| Jaket atau pakaian | 2 |
+| Lainnya (kacamata, gantungan kunci, tempat pensil) | 3 |
+
+### Fitur yang paling dibutuhkan
+
+Responden memilih maksimal 3 fitur (n = 22).
+
+| Fitur | Dipilih | Persen |
+|---|---|---|
+| Lapor barang hilang atau temuan lengkap dengan foto | 18 | 82% |
+| Menghubungi pelapor langsung lewat WhatsApp, LINE, atau Instagram | 15 | 68% |
+| Pencarian dan filter kategori | 13 | 59% |
+| Penanda "Sudah Dikembalikan" | 7 | 32% |
+| Kolom komentar untuk info tambahan | 5 | 23% |
+| Notifikasi saat ada barang yang cocok | 4 | 18% |
+| Login dengan akun SSO UI (hanya civitas) | 1 | 5% |
+
+### Keraguan pengguna
+
+Responden boleh memilih lebih dari satu (n = 22).
+
+| Keraguan | Dipilih | Persen |
+|---|---|---|
+| Takut ada klaim palsu dari bukan pemilik | 16 | 73% |
+| Khawatir sepi dan tidak ada yang memakai | 8 | 36% |
+| Terlalu repot mengisi form | 8 | 36% |
+| Nomor kontak terlihat orang lain | 7 | 32% |
+| Tidak ada keraguan | 2 | 9% |
+
+Dua responden menulis keraguan lain: belum tahu efektivitasnya, dan usaha membuat laporan dibandingkan mencari sendiri.
+
+### Saran dari responden
+
+Dirangkum dari kolom saran:
+
+- **Privasi dan keamanan data:** data krusial harus dirahasiakan dari pihak yang tidak berkepentingan dan dijaga dengan bertanggung jawab.
+- **Alur yang sederhana:** form mudah diisi dan tidak banyak kriteria.
+- **Kategori yang cepat diakses**, berdasarkan jenis barang.
+- **Tampilan (UI/UX)** diharapkan lebih natural.
+- **Tempat khusus untuk menemukan barang**, supaya tidak selalu perlu menghubungi penemunya.
+
+### Dampak pada rancangan
+
+| Temuan | Respons di website |
+|---|---|
+| Info mudah tenggelam di grup chat | Satu halaman beranda berisi semua laporan terbaru |
+| Laporan dengan foto paling dibutuhkan (82%) | Form laporan dengan unggah foto |
+| Kontak langsung dibutuhkan (68%) | Tombol hubungi lewat WhatsApp, LINE, atau Instagram |
+| Pencarian dan kategori (59%) | Kolom cari dan filter kategori di beranda |
+| Takut klaim palsu dan kontak terlihat orang lain | Kontak hanya terlihat oleh civitas yang login SSO |
+| Form terlalu repot | Form ringkas: foto opsional dan deskripsi pendek |
+| Perlu tahu barang sudah kembali | Penanda "Sudah Dikembalikan" |
+| Info tambahan dari orang lain | Kolom komentar di halaman detail |
+
+Notifikasi saat ada barang yang cocok (18%) menjadi kandidat pengembangan lanjutan.
+
 ---
 
 ✨ Fitur Utama
